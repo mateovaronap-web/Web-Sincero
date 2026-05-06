@@ -1,1975 +1,1356 @@
+<!--
+  ============================================================
+  Sincero Consulting — Landing Page
+  ============================================================
+
+  PLACEHOLDERS pendientes de reemplazar:
+  - CALENDLY_URL_PLACEHOLDER  -> Link real de Calendly para agendar llamadas
+  - [LOGO SINCERO]            -> SVG del logo final en navbar, intro y footer
+  - [LOGO CLIENTE 1..6]       -> Logos reales de clientes (SVG preferido)
+  - [TESTIMONIO 1..3]         -> Testimonios reales (quote, nombre, cargo, empresa)
+  - [OG_IMAGE_URL]            -> Imagen para Open Graph (1200x630px)
+  - [GA_MEASUREMENT_ID]       -> Google Analytics Measurement ID
+
+  Instrucciones para Calendly:
+    Buscar "CALENDLY_URL_PLACEHOLDER" y reemplazar con tu URL.
+    Ejemplo: https://calendly.com/sincero-consulting/30min
+
+  Imagenes reales por insertar:
+    - Logo de Sincero (SVG) en navbar, intro overlay y footer
+    - Logos de clientes en seccion Social Proof
+    - Fotos de autores de testimonios
+    - Imagen OG para compartir en redes sociales
+  ============================================================
+-->
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sincero — Capacitación empresarial en Excel e IA</title>
+  <title>Sincero Consulting — Consultoría y Capacitación Digital para PyMEs</title>
+
+  <!-- SEO -->
+  <meta name="description" content="Sincero Consulting acompaña a PyMEs en Latinoamérica en su transformación digital. Capacitación práctica en Excel e IA, consultoría estratégica y soluciones tecnológicas que impulsan resultados.">
+  <meta name="keywords" content="consultoría estratégica, finanzas, tecnología, LATAM, capacitación empresarial, transformación digital, Excel, inteligencia artificial, PyMEs">
+  <link rel="canonical" href="https://sinceroconsulting.com">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Sincero Consulting — Consultoría y Capacitación Digital para PyMEs">
+  <meta property="og:description" content="Acompañamos a PyMEs en Latinoamérica a adoptar herramientas digitales — capacitación en Excel, IA y estrategia basada en datos.">
+  <meta property="og:image" content="[OG_IMAGE_URL]">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sinceroconsulting.com">
+  <meta property="og:locale" content="es_LA">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sincero Consulting">
+  <meta name="twitter:description" content="Consultoría estratégica y capacitación digital para PyMEs en LATAM.">
+  <meta name="twitter:image" content="[OG_IMAGE_URL]">
+
+  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
-  <style>
-    /* ===== RESET ===== */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: 'Poppins', 'Raleway', sans-serif;
-      font-size: 16px;
-      font-weight: 400;
-      line-height: 1.6;
-      color: #353535;
-      background-color: #FFFFFF;
-      -webkit-font-smoothing: antialiased;
-    }
-    img { max-width: 100%; display: block; }
-    a { text-decoration: none; color: inherit; }
-    ul { list-style: none; }
 
-    /* ===== CSS VARIABLES (from DESIGN.md) ===== */
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Poppins', 'Raleway', 'sans-serif'] },
+          colors: {
+            brand: {
+              primary: '#0BB3A4',
+              'primary-hover': '#09A093',
+              'primary-active': '#078A7E',
+              light: '#75C1E7',
+              accent: '#0D15B2',
+              deep: '#000050',
+              neutral: '#353535',
+              ink: '#000000',
+              surface: '#FFFFFF',
+              'surface-alt': '#F5FAFA',
+            }
+          },
+          maxWidth: { site: '1200px' },
+          borderRadius: { brand: '10px', 'brand-lg': '16px' },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* ===== CSS CUSTOM PROPERTIES ===== */
     :root {
       --primary: #0BB3A4;
+      --primary-hover: #09A093;
+      --primary-active: #078A7E;
       --primary-light: #75C1E7;
       --accent: #0D15B2;
       --deep: #000050;
       --neutral: #353535;
       --ink: #000000;
       --surface: #FFFFFF;
-      --surface-secondary: #F5FAFA;
-      --success: #156B47;
-      --success-surface: #E8F5EE;
-      --error: #C62828;
-      --error-surface: #FFEBEE;
-      --warning: #A85500;
-      --warning-surface: #FFF3E0;
-      --disabled-bg: #E8E8E8;
-      --disabled-text: #595959;
-      --rounded-sm: 6px;
-      --rounded-md: 10px;
-      --rounded-lg: 16px;
-      --rounded-full: 9999px;
+      --surface-alt: #F5FAFA;
+      --round-sm: 6px;
+      --round-md: 10px;
+      --round-lg: 16px;
+      --round-full: 9999px;
+      --shadow-card: 0 1px 3px rgba(0,0,0,0.08);
+      --shadow-modal: 0 4px 24px rgba(0,0,0,0.08);
     }
 
-    /* ===== TYPOGRAPHY SCALE ===== */
-    .headline-lg {
-      font-family: 'Poppins', 'Raleway', sans-serif;
-      font-size: 43px;
-      font-weight: 600;
-      line-height: 1.1;
-      letter-spacing: -0.01em;
-      color: var(--ink);
-    }
-    .headline-md {
-      font-family: 'Poppins', 'Raleway', sans-serif;
-      font-size: 28px;
-      font-weight: 600;
-      line-height: 1.2;
-      letter-spacing: -0.01em;
-      color: var(--ink);
-    }
-    .headline-sm {
-      font-family: 'Poppins', 'Raleway', sans-serif;
-      font-size: 20px;
-      font-weight: 600;
-      line-height: 1.3;
-      color: var(--ink);
-    }
-    .subtitle {
-      font-family: 'Poppins', 'Raleway', sans-serif;
-      font-size: 18px;
-      font-weight: 500;
-      line-height: 1.4;
-    }
-    .body-lg {
-      font-size: 16px;
-      font-weight: 400;
-      line-height: 1.6;
-    }
-    .body-md {
-      font-size: 14px;
-      font-weight: 400;
-      line-height: 1.6;
-    }
-    .label-md {
-      font-size: 13px;
-      font-weight: 500;
-      line-height: 1.4;
-    }
-    .label-sm {
-      font-size: 12px;
-      font-weight: 500;
-      line-height: 1.4;
-    }
+    /* ===== BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
 
-    /* ===== LAYOUT ===== */
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 48px;
+    /* ===== INTRO OVERLAY ===== */
+    #intro-overlay {
+      position: fixed; inset: 0; z-index: 9999;
+      background: var(--deep);
+      display: flex; align-items: center; justify-content: center;
     }
-    .section {
-      padding: 80px 0;
-    }
-    .section-alt {
-      background-color: var(--surface-secondary);
-    }
-    .section-dark {
-      background-color: var(--deep);
-      color: var(--surface);
-    }
-    .section-dark .headline-md,
-    .section-dark .headline-sm,
-    .section-dark .headline-lg {
-      color: var(--surface);
-    }
-
-    /* ===== BUTTONS ===== */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      font-family: 'Poppins', 'Raleway', sans-serif;
-      font-size: 13px;
-      font-weight: 500;
-      line-height: 1.4;
-      border-radius: var(--rounded-md);
-      padding: 12px 20px;
-      border: none;
-      cursor: pointer;
-      transition: background-color 0.2s, color 0.2s, border-color 0.2s;
-    }
-    .btn-primary {
-      background-color: var(--primary);
-      color: var(--deep);
-    }
-    .btn-primary:hover {
-      background-color: #09A093;
-    }
-    .btn-primary:active {
-      background-color: #078A7E;
-      color: var(--ink);
-    }
-    .btn-secondary {
-      background-color: transparent;
+    #intro-logo { opacity: 0; }
+    #intro-logo .logo-mark {
+      font-size: 3rem; font-weight: 600; letter-spacing: 0.15em;
       color: var(--primary);
-      border: 1.5px solid var(--primary);
     }
-    .btn-secondary:hover {
-      background-color: var(--surface-secondary);
-      color: var(--ink);
-    }
-    .btn-ghost {
-      background-color: transparent;
-      color: var(--neutral);
-    }
-    .btn-ghost:hover {
-      background-color: var(--surface-secondary);
-      color: var(--ink);
-    }
-    .btn-lg {
-      padding: 14px 28px;
-      font-size: 14px;
+    #intro-logo .logo-dot {
+      display: inline-block; width: 10px; height: 10px;
+      background: var(--primary-light); border-radius: 50%;
+      margin-left: 4px; vertical-align: super;
     }
 
-    /* ===== BADGES ===== */
-    .badge {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 500;
-      line-height: 1.4;
-      border-radius: var(--rounded-full);
-      padding: 4px 10px;
+    /* ===== NAVBAR ===== */
+    #navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      transition: background-color 0.3s ease, box-shadow 0.3s ease, backdrop-filter 0.3s ease;
     }
-    .badge-info {
-      background-color: var(--primary-light);
-      color: var(--deep);
+    #navbar.nav-scrolled {
+      background: rgba(0, 0, 80, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.15);
     }
-    .badge-success {
-      background-color: var(--success-surface);
-      color: var(--success);
+    .nav-link {
+      font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.75);
+      padding: 10px 16px; border-radius: var(--round-md);
+      transition: color 0.2s, background-color 0.2s;
     }
-    .badge-warning {
-      background-color: var(--warning-surface);
-      color: var(--warning);
-    }
-    .badge-neutral {
-      background-color: var(--surface-secondary);
-      color: var(--neutral);
+    .nav-link:hover, .nav-link:focus-visible {
+      color: #fff; background: rgba(255,255,255,0.08);
     }
 
-    /* ===== CARDS ===== */
-    .card {
-      background-color: var(--surface);
-      border: 1px solid rgba(0,0,0,0.08);
-      border-radius: var(--rounded-lg);
-      padding: 24px;
+    /* ===== HAMBURGER ===== */
+    .hamburger-line {
+      display: block; width: 24px; height: 2px;
+      background: #fff; border-radius: 2px;
+      transition: transform 0.3s ease, opacity 0.3s ease;
     }
-    .card-dark {
-      background-color: var(--deep);
-      color: var(--surface);
-      border-radius: var(--rounded-lg);
-      padding: 24px;
-    }
+    .menu-open .hamburger-line:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    .menu-open .hamburger-line:nth-child(2) { opacity: 0; }
+    .menu-open .hamburger-line:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
 
-    /* ===== INPUTS ===== */
-    .input-group {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
+    /* ===== MOBILE MENU ===== */
+    #mobile-menu {
+      position: fixed; inset: 0; z-index: 999;
+      background: var(--deep);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 2rem; opacity: 0; pointer-events: none;
+      transition: opacity 0.3s ease;
     }
-    .input-group label {
-      font-size: 13px;
-      font-weight: 500;
-      line-height: 1.4;
-      color: var(--neutral);
-    }
-    .input-group input,
-    .input-group textarea,
-    .input-group select {
-      font-family: 'Poppins', 'Raleway', sans-serif;
-      font-size: 14px;
-      background-color: var(--surface);
-      border: 1px solid rgba(0,0,0,0.15);
-      border-radius: var(--rounded-md);
-      padding: 12px 16px;
-      color: var(--neutral);
-      transition: border-color 0.2s;
-      outline: none;
-    }
-    .input-group input:focus,
-    .input-group textarea:focus,
-    .input-group select:focus {
-      border: 2px solid var(--primary);
-      color: var(--ink);
-      padding: 11px 15px;
-    }
-    .input-group textarea {
-      resize: vertical;
-      min-height: 100px;
-    }
-
-    /* ===== LINKS ===== */
-    .link {
-      color: var(--accent);
+    #mobile-menu.active { opacity: 1; pointer-events: auto; }
+    .mobile-link {
+      font-size: 20px; font-weight: 500; color: rgba(255,255,255,0.85);
+      padding: 12px 24px; border-radius: var(--round-md);
       transition: color 0.2s;
     }
-    .link:hover {
-      color: var(--primary);
-      text-decoration: underline;
-    }
-    .link-light {
-      color: var(--primary-light);
-    }
-    .link-light:hover {
-      color: var(--primary);
-      text-decoration: underline;
-    }
+    .mobile-link:hover { color: var(--primary); }
 
-    /* ===== NAVIGATION ===== */
-    .navbar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 1000;
-      background-color: var(--surface);
-      border-bottom: 1px solid rgba(0,0,0,0.08);
-      transition: box-shadow 0.3s;
+    /* ===== BUTTONS ===== */
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--primary); color: var(--deep);
+      font-size: 13px; font-weight: 500;
+      padding: 12px 24px; border-radius: var(--round-md);
+      border: none; cursor: pointer;
+      transition: background-color 0.2s, transform 0.15s;
     }
-    .navbar.scrolled {
-      box-shadow: 0 2px 16px rgba(0,0,0,0.06);
-    }
-    .navbar .container {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 64px;
-    }
-    .navbar-logo {
-      font-size: 22px;
-      font-weight: 600;
-      color: var(--deep);
-      letter-spacing: -0.01em;
-    }
-    .navbar-logo span {
-      color: var(--primary);
-    }
-    .navbar-links {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-    .navbar-links a {
-      font-size: 13px;
-      font-weight: 500;
-      line-height: 1.4;
-      color: var(--neutral);
-      border-radius: var(--rounded-md);
-      padding: 10px 16px;
+    .btn-primary:hover { background: var(--primary-hover); transform: translateY(-1px); }
+    .btn-primary:active { background: var(--primary-active); transform: translateY(0); }
+    .btn-primary:focus-visible { outline: 2px solid var(--primary-light); outline-offset: 2px; }
+
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: transparent; color: var(--primary);
+      font-size: 13px; font-weight: 500;
+      padding: 12px 24px; border-radius: var(--round-md);
+      border: 1.5px solid var(--primary); cursor: pointer;
       transition: background-color 0.2s, color 0.2s;
     }
-    .navbar-links a:hover {
-      background-color: var(--surface-secondary);
-      color: var(--ink);
+    .btn-secondary:hover { background: var(--surface-alt); color: var(--ink); }
+    .btn-secondary:focus-visible { outline: 2px solid var(--primary-light); outline-offset: 2px; }
+
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: transparent; color: rgba(255,255,255,0.7);
+      font-size: 13px; font-weight: 500;
+      padding: 12px 24px; border-radius: var(--round-md);
+      border: 1.5px solid rgba(255,255,255,0.25); cursor: pointer;
+      transition: background-color 0.2s, color 0.2s, border-color 0.2s;
     }
-    .navbar-links a.active {
-      background-color: var(--surface-secondary);
-      color: var(--primary);
+    .btn-ghost:hover { background: rgba(255,255,255,0.08); color: #fff; border-color: rgba(255,255,255,0.5); }
+    .btn-ghost:focus-visible { outline: 2px solid var(--primary-light); outline-offset: 2px; }
+
+    .btn-nav {
+      display: inline-flex; align-items: center;
+      background: transparent; color: #fff;
+      font-size: 13px; font-weight: 500;
+      padding: 10px 20px; border-radius: var(--round-md);
+      border: 1.5px solid var(--primary); cursor: pointer;
+      transition: background-color 0.2s, color 0.2s;
     }
-    .navbar-cta {
-      margin-left: 8px;
-    }
-    .hamburger {
-      display: none;
-      flex-direction: column;
-      gap: 5px;
-      background: none;
-      border: none;
-      cursor: pointer;
-      padding: 8px;
-    }
-    .hamburger span {
-      display: block;
-      width: 22px;
-      height: 2px;
-      background-color: var(--ink);
-      border-radius: 2px;
-      transition: transform 0.3s, opacity 0.3s;
-    }
+    .btn-nav:hover { background: var(--primary); color: var(--deep); }
+    .btn-nav:focus-visible { outline: 2px solid var(--primary-light); outline-offset: 2px; }
 
     /* ===== HERO ===== */
-    .hero {
-      padding: 160px 0 100px;
-      background-color: var(--deep);
-      color: var(--surface);
-      position: relative;
-      overflow: hidden;
+    .hero-shapes { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+    .hero-shape {
+      position: absolute; border-radius: 50%;
+      filter: blur(60px); opacity: 0.12;
     }
-    .hero::after {
-      content: '';
-      position: absolute;
-      top: -80px;
-      right: -120px;
-      width: 500px;
-      height: 500px;
-      background: radial-gradient(circle, rgba(11,179,164,0.15) 0%, transparent 70%);
-      pointer-events: none;
+    .shape-1 { width: 500px; height: 500px; background: var(--primary); top: -10%; right: -5%; }
+    .shape-2 { width: 350px; height: 350px; background: var(--primary-light); bottom: -15%; left: 10%; }
+    .shape-3 { width: 250px; height: 250px; background: var(--accent); top: 30%; right: 25%; opacity: 0.08; }
+    .shape-4 { width: 180px; height: 180px; background: var(--primary); bottom: 20%; right: 45%; opacity: 0.1; }
+    .shape-5 { width: 300px; height: 300px; background: var(--primary-light); top: -5%; left: -8%; opacity: 0.08; }
+
+    .hero-line { display: block; overflow: hidden; }
+    .hero-line-inner { display: block; }
+
+    /* ===== PAIN BADGES ===== */
+    .pain-badge {
+      display: inline-block;
+      font-size: 13px; font-weight: 500;
+      padding: 6px 16px;
+      border-radius: var(--round-full);
+      background: var(--surface-alt);
+      color: var(--neutral);
+      border: 1px solid rgba(0,0,0,0.06);
+      transition: background-color 0.2s;
     }
-    .hero::before {
-      content: '';
-      position: absolute;
-      bottom: -100px;
-      left: -60px;
-      width: 400px;
-      height: 400px;
-      background: radial-gradient(circle, rgba(117,193,231,0.1) 0%, transparent 70%);
-      pointer-events: none;
-    }
-    .hero .container {
-      position: relative;
-      z-index: 1;
-    }
-    .hero-content {
-      max-width: 720px;
-    }
-    .hero .headline-lg {
-      color: var(--surface);
-      margin-bottom: 24px;
-    }
-    .hero .subtitle {
-      color: rgba(255,255,255,0.8);
-      margin-bottom: 40px;
-      max-width: 560px;
-    }
-    .hero-actions {
-      display: flex;
-      gap: 16px;
-      align-items: center;
-    }
-    .hero-decoration {
-      position: absolute;
-      right: 48px;
-      top: 50%;
-      transform: translateY(-50%);
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      opacity: 0.6;
-    }
-    .hero-decoration .deco-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background-color: var(--primary);
-    }
-    .hero-decoration .deco-dot:nth-child(2) {
-      background-color: var(--primary-light);
-    }
-    .hero-decoration .deco-dot:nth-child(3) {
-      background-color: var(--primary);
-      opacity: 0.5;
+    .pain-badge.highlighted {
+      background: rgba(11, 179, 164, 0.1);
+      color: #078A7E;
+      border-color: rgba(11, 179, 164, 0.2);
     }
 
-    /* ===== STATS BAR ===== */
-    .stats-bar {
-      background-color: var(--surface);
-      border-bottom: 1px solid rgba(0,0,0,0.08);
-      padding: 40px 0;
-    }
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 24px;
-      text-align: center;
-    }
-    .stat-item {
-      padding: 8px;
-    }
-    .stat-number {
-      font-size: 36px;
-      font-weight: 600;
-      color: var(--primary);
-      line-height: 1.1;
-      margin-bottom: 4px;
-    }
-    .stat-label {
-      font-size: 14px;
-      font-weight: 400;
-      color: var(--neutral);
-    }
-
-    /* ===== SERVICES GRID ===== */
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 24px;
-      margin-top: 48px;
-    }
-    .service-card {
-      position: relative;
-      padding: 32px;
-      border-radius: var(--rounded-lg);
-      border: 1px solid rgba(0,0,0,0.08);
-      background-color: var(--surface);
-      transition: border-color 0.3s;
-    }
-    .service-card:hover {
-      border-color: var(--primary);
-    }
-    .service-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: var(--rounded-md);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 20px;
-      font-size: 24px;
-    }
-    .service-icon-excel {
-      background-color: #E8F5EE;
-      color: var(--success);
-    }
-    .service-icon-ia {
-      background-color: #E8E8FF;
-      color: var(--accent);
-    }
-    .service-icon-auto {
-      background-color: rgba(11,179,164,0.12);
-      color: var(--primary);
-    }
-    .service-icon-dash {
-      background-color: var(--warning-surface);
-      color: var(--warning);
-    }
-    .service-card .headline-sm {
-      margin-bottom: 8px;
-    }
-    .service-card .body-md {
-      color: var(--neutral);
-      margin-bottom: 16px;
-    }
-    .service-topics {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 16px;
-    }
-
-    /* ===== METHODOLOGY ===== */
-    .method-steps {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-      margin-top: 48px;
-    }
-    .method-step {
-      text-align: center;
-      padding: 32px 24px;
-    }
-    .step-number {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      background-color: var(--primary);
-      color: var(--deep);
-      font-size: 20px;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 20px;
-    }
-    .method-step .headline-sm {
-      margin-bottom: 8px;
-    }
-    .method-step .body-md {
-      color: var(--neutral);
-    }
-    .method-connector {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-top: 48px;
-      gap: 0;
-    }
-    .connector-line {
-      flex: 1;
-      height: 2px;
-      background: linear-gradient(90deg, var(--primary), var(--primary-light));
-    }
-    .connector-dot {
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background-color: var(--primary);
-      flex-shrink: 0;
-    }
-
-    /* ===== COURSES ===== */
-    .courses-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-      margin-top: 48px;
-    }
-    .course-card {
-      background-color: var(--surface);
-      border: 1px solid rgba(0,0,0,0.08);
-      border-radius: var(--rounded-lg);
-      overflow: hidden;
-      transition: border-color 0.3s, transform 0.2s;
-    }
-    .course-card:hover {
-      border-color: var(--primary);
-      transform: translateY(-2px);
-    }
-    .course-cover {
-      height: 160px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 48px;
-      position: relative;
-    }
-    .course-cover-excel {
-      background: linear-gradient(135deg, #E8F5EE 0%, #d4ede0 100%);
-    }
-    .course-cover-ia {
-      background: linear-gradient(135deg, #E8E8FF 0%, #d0d0ff 100%);
-    }
-    .course-cover-auto {
-      background: linear-gradient(135deg, rgba(11,179,164,0.12) 0%, rgba(11,179,164,0.2) 100%);
-    }
-    .course-cover-dash {
-      background: linear-gradient(135deg, #FFF3E0 0%, #ffe8cc 100%);
-    }
-    .course-cover-chatgpt {
-      background: linear-gradient(135deg, #f0e8ff 0%, #e0d4ff 100%);
-    }
-    .course-cover-copilot {
-      background: linear-gradient(135deg, #e0f4ff 0%, #c8e8ff 100%);
-    }
-    .course-cover-label {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-    }
-    .course-body {
-      padding: 20px;
-    }
-    .course-body .headline-sm {
-      margin-bottom: 8px;
-      font-size: 18px;
-    }
-    .course-body .body-md {
-      color: var(--neutral);
-      margin-bottom: 16px;
-    }
-    .course-meta {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--neutral);
-      margin-bottom: 16px;
-    }
-    .course-meta-item {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    /* ===== FEATURES ===== */
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-      margin-top: 48px;
-    }
+    /* ===== FEATURE CARDS ===== */
     .feature-card {
-      padding: 32px 24px;
-      text-align: center;
-      border-radius: var(--rounded-lg);
-      background-color: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.08);
+      background: var(--surface);
+      border: 1px solid rgba(0,0,0,0.06);
+      border-radius: var(--round-lg);
+      padding: 32px 28px;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    .feature-card:hover {
+      border-color: rgba(11, 179, 164, 0.35);
+      box-shadow: 0 4px 24px rgba(0,0,0,0.06);
     }
     .feature-icon {
-      width: 56px;
-      height: 56px;
-      border-radius: var(--rounded-md);
-      background-color: rgba(11,179,164,0.15);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 20px;
-      font-size: 28px;
-    }
-    .feature-card .headline-sm {
-      color: var(--surface);
-      margin-bottom: 8px;
-    }
-    .feature-card .body-md {
-      color: rgba(255,255,255,0.7);
-    }
-
-    /* ===== TESTIMONIALS ===== */
-    .testimonials-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-      margin-top: 48px;
-    }
-    .testimonial-card {
-      background-color: var(--surface);
-      border: 1px solid rgba(0,0,0,0.08);
-      border-radius: var(--rounded-lg);
-      padding: 24px;
-    }
-    .testimonial-quote {
-      font-size: 14px;
-      font-weight: 400;
-      line-height: 1.6;
-      color: var(--neutral);
+      width: 48px; height: 48px;
+      background: rgba(11, 179, 164, 0.1);
+      border-radius: var(--round-md);
+      display: flex; align-items: center; justify-content: center;
       margin-bottom: 20px;
-      font-style: italic;
     }
-    .testimonial-author {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .testimonial-avatar {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background-color: var(--surface-secondary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 16px;
-      font-weight: 600;
+    .feature-icon svg { width: 24px; height: 24px; stroke: var(--primary); fill: none; }
+    .feature-metric {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12px; font-weight: 500;
       color: var(--primary);
-    }
-    .testimonial-info {
-      display: flex;
-      flex-direction: column;
-    }
-    .testimonial-name {
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--ink);
-    }
-    .testimonial-role {
-      font-size: 12px;
-      font-weight: 400;
-      color: var(--neutral);
+      margin-top: 16px;
+      padding: 4px 10px;
+      background: rgba(11, 179, 164, 0.08);
+      border-radius: var(--round-full);
     }
 
     /* ===== CTA SECTION ===== */
-    .cta-section {
-      text-align: center;
-      padding: 80px 0;
+    .cta-accent {
+      color: var(--accent);
+      font-style: italic;
     }
-    .cta-section .headline-md {
-      margin-bottom: 16px;
-    }
-    .cta-section .subtitle {
-      color: rgba(255,255,255,0.8);
-      margin-bottom: 32px;
-      max-width: 560px;
-      margin-left: auto;
-      margin-right: auto;
-    }
+    .cta-graphic circle { transition: opacity 0.3s; }
 
-    /* ===== CONTACT ===== */
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 48px;
-      margin-top: 48px;
+    /* ===== TESTIMONIALS ===== */
+    .testimonial-card {
+      background: var(--surface);
+      border: 1px solid rgba(0,0,0,0.06);
+      border-radius: var(--round-lg);
+      padding: 40px 36px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
     }
-    .contact-info {
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-    }
-    .contact-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 16px;
-    }
-    .contact-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: var(--rounded-md);
-      background-color: rgba(11,179,164,0.12);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      font-size: 18px;
-    }
-    .contact-detail h4 {
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--ink);
-      margin-bottom: 2px;
-    }
-    .contact-detail p {
-      font-size: 14px;
+    .testimonial-slide { display: none; }
+    .testimonial-slide.active { display: block; }
+    .carousel-btn {
+      width: 40px; height: 40px;
+      background: var(--surface-alt);
+      border: 1px solid rgba(0,0,0,0.08);
+      border-radius: 50%; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background-color 0.2s;
       color: var(--neutral);
     }
-    .contact-form {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
+    .carousel-btn:hover { background: rgba(0,0,0,0.06); }
+    .carousel-btn:focus-visible { outline: 2px solid var(--primary-light); outline-offset: 2px; }
+
+    /* ===== CLIENT LOGOS ===== */
+    .logo-strip {
+      display: flex; align-items: center; justify-content: center;
+      gap: 40px; flex-wrap: wrap;
     }
-    .contact-form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
+    .client-logo {
+      width: 120px; height: 40px;
+      background: var(--surface-alt);
+      border: 1px solid rgba(0,0,0,0.06);
+      border-radius: var(--round-sm);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 500;
+      color: rgba(0,0,0,0.3);
+      filter: grayscale(1); opacity: 0.6;
+      transition: opacity 0.3s, filter 0.3s;
+    }
+    .client-logo:hover { opacity: 1; filter: grayscale(0); }
+
+    /* ===== HERO 3D MOCKUP ===== */
+    .hero-mockup {
+      position: relative; width: 100%; max-width: 440px;
+      margin: 0 auto;
+    }
+    .mockup-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--round-lg);
+      overflow: hidden;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+    .mockup-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .mockup-title {
+      font-size: 11px; font-weight: 500;
+      color: rgba(255,255,255,0.35); letter-spacing: 0.04em;
+    }
+    .mockup-body { padding: 28px 24px; }
+    .mockup-chart {
+      display: flex; align-items: flex-end;
+      gap: 10px; height: 130px; margin-bottom: 24px;
+    }
+    .chart-bar {
+      flex: 1;
+      background: rgba(255,255,255,0.07);
+      border-radius: 5px 5px 0 0;
+      transition: background 0.3s;
+    }
+    .chart-bar.active { background: var(--primary); opacity: 0.7; }
+    .mockup-stats { display: flex; flex-direction: column; gap: 10px; }
+    .stat-line {
+      height: 8px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 4px; width: 100%;
+    }
+    .stat-line.short { width: 55%; }
+    .stat-line.med { width: 75%; }
+
+    .hero-float {
+      position: absolute; border-radius: var(--round-lg);
+      will-change: transform;
+    }
+    .float-1 {
+      width: 70px; height: 70px;
+      background: var(--primary); opacity: 0.15;
+      top: -24px; right: -20px;
+      border-radius: 50%; filter: blur(2px);
+    }
+    .float-2 {
+      width: 50px; height: 50px;
+      background: var(--primary-light); opacity: 0.2;
+      bottom: 30px; left: -28px;
+      border-radius: 50%; filter: blur(2px);
+    }
+    .float-3 {
+      width: 32px; height: 32px;
+      background: var(--accent); opacity: 0.12;
+      top: 45%; right: -35px;
+      border-radius: 50%; filter: blur(1px);
+    }
+
+    /* ===== SECTION DIVIDERS ===== */
+    .section-divider {
+      border: none; height: 1px;
+      background: rgba(0,0,0,0.06);
+      margin: 0;
     }
 
     /* ===== FOOTER ===== */
-    .footer {
-      background-color: var(--deep);
-      color: rgba(255,255,255,0.7);
-      padding: 64px 0 32px;
-    }
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 2fr 1fr 1fr 1fr;
-      gap: 48px;
-      margin-bottom: 48px;
-    }
-    .footer-brand {
-      max-width: 280px;
-    }
-    .footer-brand .navbar-logo {
-      margin-bottom: 16px;
-      color: var(--surface);
-    }
-    .footer-brand p {
-      font-size: 14px;
-      line-height: 1.6;
-      color: rgba(255,255,255,0.6);
-    }
-    .footer-col h4 {
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--surface);
+    .footer-heading {
+      font-size: 13px; font-weight: 600;
+      color: rgba(255,255,255,0.5);
+      text-transform: uppercase; letter-spacing: 0.05em;
       margin-bottom: 16px;
     }
-    .footer-col ul {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .footer-col a {
-      font-size: 14px;
-      color: rgba(255,255,255,0.6);
+    .footer-link {
+      font-size: 14px; color: rgba(255,255,255,0.65);
+      display: block; padding: 4px 0;
       transition: color 0.2s;
     }
-    .footer-col a:hover {
-      color: var(--primary);
-    }
-    .footer-bottom {
-      border-top: 1px solid rgba(255,255,255,0.1);
-      padding-top: 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 12px;
-      color: rgba(255,255,255,0.4);
-    }
-
-    /* ===== SECTION HEADERS ===== */
-    .section-header {
-      text-align: center;
-      max-width: 640px;
-      margin: 0 auto 0;
-    }
-    .section-header .badge {
-      margin-bottom: 16px;
-    }
-    .section-header .headline-md {
-      margin-bottom: 12px;
-    }
-    .section-header .subtitle {
-      color: var(--neutral);
-    }
-    .section-dark .section-header .subtitle {
-      color: rgba(255,255,255,0.7);
-    }
-
-    /* ===== DIVIDER ===== */
-    .divider {
-      height: 1px;
-      background-color: #E0E0E0;
-      border: none;
-    }
-
-    /* ===== SCROLL INDICATOR ===== */
-    .scroll-indicator {
-      position: absolute;
-      bottom: 32px;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      color: rgba(255,255,255,0.4);
-      font-size: 12px;
-      font-weight: 500;
-      animation: bounce 2s infinite;
-    }
-    @keyframes bounce {
-      0%, 100% { transform: translateX(-50%) translateY(0); }
-      50% { transform: translateX(-50%) translateY(6px); }
-    }
-
-    /* ===== MOBILE NAV ===== */
-    .mobile-nav {
-      display: none;
-      position: fixed;
-      top: 64px;
-      left: 0;
-      right: 0;
-      background-color: var(--surface);
-      border-bottom: 1px solid rgba(0,0,0,0.08);
-      padding: 16px 48px 24px;
-      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
-      z-index: 999;
-    }
-    .mobile-nav.open {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    .mobile-nav a {
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--neutral);
-      padding: 10px 16px;
-      border-radius: var(--rounded-md);
-      transition: background-color 0.2s, color 0.2s;
-    }
-    .mobile-nav a:hover {
-      background-color: var(--surface-secondary);
-      color: var(--ink);
-    }
-
-    /* ===== RESPONSIVE ===== */
-    @media (max-width: 1024px) {
-      .headline-lg { font-size: 34px; }
-      .headline-md { font-size: 24px; }
-      .services-grid { grid-template-columns: 1fr; }
-      .features-grid { grid-template-columns: repeat(2, 1fr); }
-      .courses-grid { grid-template-columns: repeat(2, 1fr); }
-      .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
-    }
-
-    @media (max-width: 768px) {
-      .container { padding: 0 16px; }
-      .section { padding: 48px 0; }
-      .headline-lg { font-size: 28px; }
-      .headline-md { font-size: 22px; }
-      .hero { padding: 120px 0 64px; }
-
-      .navbar-links { display: none; }
-      .navbar-cta { display: none; }
-      .hamburger { display: flex; }
-      .mobile-nav { padding: 16px; }
-
-      .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
-      .method-steps { grid-template-columns: 1fr; }
-      .services-grid { grid-template-columns: 1fr; }
-      .courses-grid { grid-template-columns: 1fr; }
-      .features-grid { grid-template-columns: 1fr; }
-      .testimonials-grid { grid-template-columns: 1fr; }
-      .contact-grid { grid-template-columns: 1fr; }
-      .contact-form-row { grid-template-columns: 1fr; }
-      .footer-grid { grid-template-columns: 1fr; gap: 32px; }
-      .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
-      .hero-actions { flex-direction: column; align-items: flex-start; }
-      .hero-decoration { display: none; }
-    }
-
-    /* ===== 3D HERO SCENE ===== */
-    .hero { perspective: 1000px; }
-    .hero-3d-scene {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      transform-style: preserve-3d;
-    }
-
-    /* Glowing orbs */
-    .hero-orb {
-      position: absolute;
+    .footer-link:hover { color: var(--primary); }
+    .social-icon {
+      width: 36px; height: 36px;
       border-radius: 50%;
-      filter: blur(1px);
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      display: flex; align-items: center; justify-content: center;
+      transition: background-color 0.2s, border-color 0.2s;
     }
-    .hero-orb-1 {
-      width: 300px; height: 300px;
-      top: -40px; right: 5%;
-      background: radial-gradient(circle, rgba(11,179,164,0.25) 0%, transparent 70%);
-      animation: orbPulse 6s ease-in-out infinite alternate;
-    }
-    .hero-orb-2 {
-      width: 200px; height: 200px;
-      bottom: 5%; left: 10%;
-      background: radial-gradient(circle, rgba(117,193,231,0.2) 0%, transparent 70%);
-      animation: orbPulse 8s ease-in-out 1s infinite alternate;
-    }
-    .hero-orb-3 {
-      width: 120px; height: 120px;
-      top: 50%; right: 25%;
-      background: radial-gradient(circle, rgba(13,21,178,0.15) 0%, transparent 70%);
-      animation: orbPulse 5s ease-in-out 2s infinite alternate;
-    }
-    @keyframes orbPulse {
-      0% { transform: scale(1) translate3d(0,0,0); opacity: 0.6; }
-      100% { transform: scale(1.3) translate3d(10px,-15px,30px); opacity: 1; }
-    }
+    .social-icon:hover { background: rgba(11,179,164,0.15); border-color: var(--primary); }
+    .social-icon svg { width: 16px; height: 16px; stroke: rgba(255,255,255,0.7); fill: none; }
 
-    /* 3D Floating cube */
-    .hero-cube-wrap {
-      position: absolute;
-      top: 22%; right: 14%;
-      width: 60px; height: 60px;
-      transform-style: preserve-3d;
-      animation: cubeFloat 8s ease-in-out infinite, cubeSpin 12s linear infinite;
+    /* ===== FOCUS STATES ===== */
+    :focus-visible {
+      outline: 2px solid var(--primary-light);
+      outline-offset: 2px;
     }
-    .hero-cube-face {
-      position: absolute;
-      width: 60px; height: 60px;
-      border: 1.5px solid rgba(11,179,164,0.35);
-      background: rgba(11,179,164,0.06);
-      backdrop-filter: blur(2px);
-    }
-    .hero-cube-face:nth-child(1) { transform: rotateY(0deg)   translateZ(30px); }
-    .hero-cube-face:nth-child(2) { transform: rotateY(90deg)  translateZ(30px); }
-    .hero-cube-face:nth-child(3) { transform: rotateY(180deg) translateZ(30px); }
-    .hero-cube-face:nth-child(4) { transform: rotateY(270deg) translateZ(30px); }
-    .hero-cube-face:nth-child(5) { transform: rotateX(90deg)  translateZ(30px); }
-    .hero-cube-face:nth-child(6) { transform: rotateX(-90deg) translateZ(30px); }
-    @keyframes cubeSpin {
-      0%   { transform: rotateX(0deg) rotateY(0deg); }
-      100% { transform: rotateX(360deg) rotateY(360deg); }
-    }
-    @keyframes cubeFloat {
-      0%, 100% { top: 22%; }
-      50%      { top: 18%; }
-    }
+    :focus:not(:focus-visible) { outline: none; }
 
-    /* 3D Floating octahedron (diamond) */
-    .hero-diamond-wrap {
-      position: absolute;
-      top: 55%; right: 28%;
-      width: 40px; height: 40px;
-      transform-style: preserve-3d;
-      animation: diamondFloat 7s ease-in-out 0.5s infinite, diamondSpin 15s linear infinite;
-    }
-    .hero-diamond-face {
-      position: absolute;
-      width: 0; height: 0;
-      border-left: 20px solid transparent;
-      border-right: 20px solid transparent;
-      border-bottom: 35px solid rgba(117,193,231,0.2);
-      transform-origin: center bottom;
-    }
-    .hero-diamond-face:nth-child(1) { transform: rotateY(0deg)   translateZ(12px) rotateX(30deg); }
-    .hero-diamond-face:nth-child(2) { transform: rotateY(90deg)  translateZ(12px) rotateX(30deg); }
-    .hero-diamond-face:nth-child(3) { transform: rotateY(180deg) translateZ(12px) rotateX(30deg); }
-    .hero-diamond-face:nth-child(4) { transform: rotateY(270deg) translateZ(12px) rotateX(30deg); }
-    @keyframes diamondSpin {
-      0%   { transform: rotateY(0deg); }
-      100% { transform: rotateY(360deg); }
-    }
-    @keyframes diamondFloat {
-      0%, 100% { transform: translateY(0); }
-      50%      { transform: translateY(-20px); }
-    }
-
-    /* 3D Orbit ring */
-    .hero-ring {
-      position: absolute;
-      top: 35%; right: 8%;
-      width: 100px; height: 100px;
-      border: 1.5px solid rgba(11,179,164,0.2);
-      border-radius: 50%;
-      transform-style: preserve-3d;
-      animation: ringSpin 10s linear infinite;
-    }
-    .hero-ring::before {
-      content: '';
-      position: absolute;
-      top: -4px; left: 50%;
-      width: 8px; height: 8px;
-      margin-left: -4px;
-      background: var(--primary);
-      border-radius: 50%;
-      box-shadow: 0 0 12px rgba(11,179,164,0.6);
-    }
-    .hero-ring-2 {
-      top: 60%; right: 18%;
-      width: 70px; height: 70px;
-      border-color: rgba(117,193,231,0.2);
-      animation: ringSpin 8s linear reverse infinite;
-    }
-    .hero-ring-2::before {
-      background: var(--primary-light);
-      box-shadow: 0 0 12px rgba(117,193,231,0.6);
-    }
-    @keyframes ringSpin {
-      0%   { transform: rotateX(70deg) rotateZ(0deg); }
-      100% { transform: rotateX(70deg) rotateZ(360deg); }
-    }
-
-    /* Floating particles */
-    .hero-particle {
-      position: absolute;
-      width: 4px; height: 4px;
-      background: var(--primary);
-      border-radius: 50%;
-      opacity: 0;
-      box-shadow: 0 0 6px rgba(11,179,164,0.4);
-      animation: particleFade 4s ease-in-out infinite;
-    }
-    .hero-particle:nth-child(1)  { top: 15%; right: 20%; animation-delay: 0s; }
-    .hero-particle:nth-child(2)  { top: 40%; right: 35%; animation-delay: 0.8s; width: 3px; height: 3px; }
-    .hero-particle:nth-child(3)  { top: 70%; right: 12%; animation-delay: 1.6s; }
-    .hero-particle:nth-child(4)  { top: 25%; right: 40%; animation-delay: 2.4s; width: 5px; height: 5px; }
-    .hero-particle:nth-child(5)  { top: 80%; right: 30%; animation-delay: 0.5s; width: 3px; height: 3px; }
-    .hero-particle:nth-child(6)  { top: 10%; right: 50%; animation-delay: 1.2s; }
-    .hero-particle:nth-child(7)  { top: 55%; right: 5%;  animation-delay: 2s; width: 5px; height: 5px; }
-    .hero-particle:nth-child(8)  { top: 45%; right: 45%; animation-delay: 3s; }
-    @keyframes particleFade {
-      0%, 100% { opacity: 0; transform: translateY(0) scale(0.5); }
-      50%      { opacity: 0.8; transform: translateY(-20px) scale(1); }
-    }
-
-    /* Animated grid lines in hero bg */
-    .hero-grid {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background-image:
-        linear-gradient(rgba(11,179,164,0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(11,179,164,0.04) 1px, transparent 1px);
-      background-size: 60px 60px;
-      mask-image: radial-gradient(ellipse 70% 60% at 75% 50%, black 0%, transparent 100%);
-      -webkit-mask-image: radial-gradient(ellipse 70% 60% at 75% 50%, black 0%, transparent 100%);
-      animation: gridDrift 20s linear infinite;
-    }
-    @keyframes gridDrift {
-      0%   { background-position: 0 0; }
-      100% { background-position: 60px 60px; }
-    }
-
-    /* Hero content entrance — 3D flip-up */
-    .hero-badge-anim {
-      opacity: 0;
-      transform: perspective(600px) translateY(20px) rotateX(15deg);
-      animation: heroFlipIn 0.8s cubic-bezier(0.22,1,0.36,1) 0.2s forwards;
-    }
-    .hero-title-anim {
-      opacity: 0;
-      transform: perspective(600px) translateY(30px) rotateX(12deg);
-      animation: heroFlipIn 0.9s cubic-bezier(0.22,1,0.36,1) 0.4s forwards;
-    }
-    .hero-sub-anim {
-      opacity: 0;
-      transform: perspective(600px) translateY(25px) rotateX(10deg);
-      animation: heroFlipIn 0.9s cubic-bezier(0.22,1,0.36,1) 0.6s forwards;
-    }
-    .hero-actions-anim {
-      opacity: 0;
-      transform: perspective(600px) translateY(20px) rotateX(8deg);
-      animation: heroFlipIn 0.8s cubic-bezier(0.22,1,0.36,1) 0.8s forwards;
-    }
-    @keyframes heroFlipIn {
-      0%   { opacity: 0; transform: perspective(600px) translateY(30px) rotateX(15deg); }
-      100% { opacity: 1; transform: perspective(600px) translateY(0) rotateX(0deg); }
-    }
-
-    /* Scroll indicator */
-    .scroll-indicator { transition: opacity 0.4s ease; }
-
-    /* ===== 3D CARD TILT ===== */
-    .tilt-card {
-      transform-style: preserve-3d;
-      transition: transform 0.15s ease-out, box-shadow 0.3s ease;
-    }
-    .tilt-card:hover {
-      box-shadow: 0 20px 40px rgba(0,0,80,0.1);
-    }
-    .tilt-card .tilt-inner {
-      transform: translateZ(20px);
-      transition: transform 0.3s ease;
-    }
-
-    /* ===== SCROLL ANIMATIONS ===== */
-    .fade-in {
-      opacity: 0;
-      transform: perspective(800px) translateY(40px) rotateX(5deg);
-      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .fade-in.visible {
-      opacity: 1;
-      transform: perspective(800px) translateY(0) rotateX(0);
-    }
-    .fade-in-scale {
-      opacity: 0;
-      transform: perspective(800px) scale(0.88) rotateY(8deg);
-      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .fade-in-scale.visible {
-      opacity: 1;
-      transform: perspective(800px) scale(1) rotateY(0);
-    }
-    .fade-in-left {
-      opacity: 0;
-      transform: perspective(800px) translateX(-50px) rotateY(8deg);
-      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .fade-in-left.visible {
-      opacity: 1;
-      transform: perspective(800px) translateX(0) rotateY(0);
-    }
-    .fade-in-right {
-      opacity: 0;
-      transform: perspective(800px) translateX(50px) rotateY(-8deg);
-      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .fade-in-right.visible {
-      opacity: 1;
-      transform: perspective(800px) translateX(0) rotateY(0);
-    }
-    .fade-in-flip {
-      opacity: 0;
-      transform: perspective(800px) rotateY(25deg) translateZ(-40px);
-      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .fade-in-flip.visible {
-      opacity: 1;
-      transform: perspective(800px) rotateY(0) translateZ(0);
-    }
-
-    /* Stagger */
-    .stagger { transition-delay: calc(var(--i, 0) * 130ms); }
-
-    /* Feature cards glow on hover */
-    .feature-card {
-      transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
-    }
-    .feature-card:hover {
-      transform: translateY(-6px) scale(1.02);
-      background-color: rgba(255,255,255,0.1);
-      box-shadow: 0 0 30px rgba(11,179,164,0.15);
-    }
-
-    /* Step number pulse on visible */
-    .method-step.card.visible .step-number {
-      animation: stepPop 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
-    }
-    @keyframes stepPop {
-      0%   { transform: scale(0.5) rotateZ(-15deg); opacity: 0; }
-      60%  { transform: scale(1.15) rotateZ(3deg); }
-      100% { transform: scale(1) rotateZ(0deg); opacity: 1; }
-    }
-
-    @media (max-width: 768px) {
-      .hero-3d-scene { display: none; }
-      .hero-grid { display: none; }
-      .fade-in { transform: translateY(30px); }
-      .fade-in.visible { transform: translateY(0); }
-      .fade-in-scale { transform: scale(0.92); }
-      .fade-in-scale.visible { transform: scale(1); }
-      .fade-in-flip { transform: translateY(20px); }
-      .fade-in-flip.visible { transform: translateY(0); }
-      .fade-in-left { transform: translateX(-30px); }
-      .fade-in-left.visible { transform: translateX(0); }
-      .fade-in-right { transform: translateX(30px); }
-      .fade-in-right.visible { transform: translateX(0); }
+    /* ===== REDUCED MOTION ===== */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .hero-shape { display: none; }
     }
   </style>
 </head>
-<body>
 
-  <!-- NAVIGATION -->
-  <nav class="navbar" id="navbar">
-    <div class="container">
-      <a href="#" class="navbar-logo">sincero<span>.</span></a>
-      <div class="navbar-links">
-        <a href="#inicio" class="active">Inicio</a>
-        <a href="#servicios">Servicios</a>
-        <a href="#metodologia">Metodologia</a>
-        <a href="#capacitaciones">Capacitaciones</a>
-        <a href="#nosotros">Nosotros</a>
-        <a href="#contacto">Contacto</a>
+<body class="font-sans text-brand-neutral bg-brand-surface">
+
+  <!-- ==================== INTRO OVERLAY ==================== -->
+  <div id="intro-overlay" aria-hidden="true">
+    <div id="intro-logo">
+      <!-- [LOGO SINCERO] — Reemplazar con SVG del logo real -->
+      <span class="logo-mark">SINCERO</span><span class="logo-dot"></span>
+    </div>
+  </div>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <nav id="navbar" aria-label="Navegacion principal">
+    <div class="max-w-site mx-auto px-6 lg:px-12 flex items-center justify-between h-16 lg:h-20">
+      <!-- Logo -->
+      <a href="#inicio" class="text-xl font-semibold text-brand-primary tracking-wide relative z-[1001]" aria-label="Sincero Consulting - Inicio">
+        <!-- [LOGO SINCERO] — Reemplazar con SVG del logo real -->
+        SINCERO
+      </a>
+
+      <!-- Desktop links -->
+      <div class="hidden lg:flex items-center gap-1">
+        <a href="#inicio" class="nav-link">Inicio</a>
+        <a href="#servicios" class="nav-link">Servicios</a>
+        <a href="#nosotros" class="nav-link">Nosotros</a>
+        <a href="#casos" class="nav-link">Casos</a>
+        <a href="#contacto" class="nav-link">Contacto</a>
       </div>
-      <a href="#contacto" class="btn btn-primary navbar-cta">Agenda una consulta</a>
-      <button class="hamburger" id="hamburger" aria-label="Menu">
-        <span></span><span></span><span></span>
+
+      <!-- Desktop CTA -->
+      <a href="#contacto" class="btn-nav hidden lg:inline-flex">Contáctanos</a>
+
+      <!-- Mobile hamburger -->
+      <button id="menu-toggle" class="lg:hidden flex flex-col gap-[6px] p-2 relative z-[1001]" aria-label="Abrir menu de navegacion" aria-expanded="false">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
       </button>
     </div>
   </nav>
-  <div class="mobile-nav" id="mobileNav">
-    <a href="#inicio">Inicio</a>
-    <a href="#servicios">Servicios</a>
-    <a href="#metodologia">Metodologia</a>
-    <a href="#capacitaciones">Capacitaciones</a>
-    <a href="#nosotros">Nosotros</a>
-    <a href="#contacto">Contacto</a>
-    <a href="#contacto" class="btn btn-primary" style="margin-top: 8px; text-align: center;">Agenda una consulta</a>
+
+  <!-- ==================== MOBILE MENU ==================== -->
+  <div id="mobile-menu" role="dialog" aria-label="Menu de navegacion">
+    <a href="#inicio" class="mobile-link">Inicio</a>
+    <a href="#servicios" class="mobile-link">Servicios</a>
+    <a href="#nosotros" class="mobile-link">Nosotros</a>
+    <a href="#casos" class="mobile-link">Casos</a>
+    <a href="#contacto" class="mobile-link">Contacto</a>
+    <a href="CALENDLY_URL_PLACEHOLDER" class="btn-primary mt-4" target="_blank" rel="noopener">Agenda una llamada</a>
   </div>
 
-  <!-- HERO -->
-  <section class="hero" id="inicio">
-    <!-- Animated grid background -->
-    <div class="hero-grid"></div>
-
-    <!-- 3D Scene -->
-    <div class="hero-3d-scene" id="hero3d">
-      <!-- Glowing orbs -->
-      <div class="hero-orb hero-orb-1"></div>
-      <div class="hero-orb hero-orb-2"></div>
-      <div class="hero-orb hero-orb-3"></div>
-
-      <!-- 3D Rotating cube -->
-      <div class="hero-cube-wrap" id="heroCube">
-        <div class="hero-cube-face"></div>
-        <div class="hero-cube-face"></div>
-        <div class="hero-cube-face"></div>
-        <div class="hero-cube-face"></div>
-        <div class="hero-cube-face"></div>
-        <div class="hero-cube-face"></div>
+  <main>
+    <!-- ==================== HERO BANNER ==================== -->
+    <section id="inicio" class="relative min-h-screen flex items-center bg-brand-deep overflow-hidden">
+      <!-- Animated background shapes -->
+      <div class="hero-shapes" aria-hidden="true">
+        <div class="hero-shape shape-1"></div>
+        <div class="hero-shape shape-2"></div>
+        <div class="hero-shape shape-3"></div>
+        <div class="hero-shape shape-4"></div>
+        <div class="hero-shape shape-5"></div>
       </div>
 
-      <!-- 3D Diamond -->
-      <div class="hero-diamond-wrap" id="heroDiamond">
-        <div class="hero-diamond-face"></div>
-        <div class="hero-diamond-face"></div>
-        <div class="hero-diamond-face"></div>
-        <div class="hero-diamond-face"></div>
-      </div>
+      <div class="relative z-10 max-w-site mx-auto px-6 lg:px-12 py-32 lg:py-0 w-full">
+        <div class="grid lg:grid-cols-2 gap-12 lg:gap-8 items-center">
+          <div>
+            <!-- Headline -->
+            <h1 class="text-white font-semibold leading-[1.1] tracking-tight mb-6" style="font-size: clamp(2.2rem, 5vw, 3rem);">
+              <span class="hero-line"><span class="hero-line-inner">Tecnología clara para</span></span>
+              <span class="hero-line"><span class="hero-line-inner">empresas que crecen</span></span>
+            </h1>
 
-      <!-- Orbit rings -->
-      <div class="hero-ring" id="heroRing1"></div>
-      <div class="hero-ring hero-ring-2" id="heroRing2"></div>
+            <!-- Subtitle -->
+            <p class="hero-subtitle text-white/70 text-lg leading-relaxed mb-10 max-w-lg" style="font-size: clamp(1rem, 2vw, 1.125rem);">
+              Acompañamos a PyMEs en Latinoamérica a adoptar herramientas digitales — capacitación en Excel, IA y estrategia basada en datos.
+            </p>
 
-      <!-- Floating particles -->
-      <div class="hero-particle"></div>
-      <div class="hero-particle"></div>
-      <div class="hero-particle"></div>
-      <div class="hero-particle"></div>
-      <div class="hero-particle"></div>
-      <div class="hero-particle"></div>
-      <div class="hero-particle"></div>
-      <div class="hero-particle"></div>
-    </div>
-
-    <div class="container" id="heroContent" style="position:relative; z-index:2;">
-      <div class="hero-content">
-        <span class="badge badge-info hero-badge-anim" style="margin-bottom: 16px;">Capacitacion empresarial</span>
-        <h1 class="headline-lg hero-title-anim">Domina Excel e IA para transformar tu empresa.</h1>
-        <p class="subtitle hero-sub-anim">Capacitamos a equipos de PyMEs en Latinoamerica con herramientas digitales que hacen el trabajo cotidiano mas eficiente. Sin jerga, con resultados.</p>
-        <div class="hero-actions hero-actions-anim">
-          <a href="#capacitaciones" class="btn btn-primary btn-lg">Explorar capacitaciones</a>
-          <a href="#metodologia" class="btn btn-ghost btn-lg" style="color: rgba(255,255,255,0.7);">Conocer la metodologia &#8594;</a>
-        </div>
-      </div>
-    </div>
-    <div class="scroll-indicator" id="scrollIndicator">
-      <span>&#8595;</span>
-    </div>
-  </section>
-
-  <!-- STATS BAR -->
-  <div class="stats-bar">
-    <div class="container">
-      <div class="stats-grid">
-        <div class="stat-item fade-in stagger" style="--i:0">
-          <div class="stat-number" data-count="500" data-suffix="+">0</div>
-          <div class="stat-label">Profesionales capacitados</div>
-        </div>
-        <div class="stat-item fade-in stagger" style="--i:1">
-          <div class="stat-number" data-count="50" data-suffix="+">0</div>
-          <div class="stat-label">Empresas atendidas</div>
-        </div>
-        <div class="stat-item fade-in stagger" style="--i:2">
-          <div class="stat-number" data-count="95" data-suffix="%">0</div>
-          <div class="stat-label">Satisfaccion de participantes</div>
-        </div>
-        <div class="stat-item fade-in stagger" style="--i:3">
-          <div class="stat-number" data-count="4.8" data-suffix="">0</div>
-          <div class="stat-label">Calificacion promedio</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- SERVICES -->
-  <section class="section" id="servicios">
-    <div class="container">
-      <div class="section-header fade-in">
-        <span class="badge badge-info">Nuestros servicios</span>
-        <h2 class="headline-md">Herramientas que tu equipo usara desde el dia uno</h2>
-        <p class="subtitle">Capacitaciones practicas en las herramientas digitales que mas impacto tienen en la productividad de tu empresa.</p>
-      </div>
-      <div class="services-grid">
-        <div class="service-card fade-in-scale stagger" style="--i:0">
-          <div class="service-icon service-icon-excel">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/><path d="M3 9h18"/><path d="M3 15h18"/></svg>
-          </div>
-          <h3 class="headline-sm">Excel Empresarial</h3>
-          <p class="body-md">Desde tablas dinamicas hasta macros y automatizaciones. Tu equipo dejara de perder horas en tareas repetitivas y tomara mejores decisiones con datos.</p>
-          <div class="service-topics">
-            <span class="badge badge-neutral">Tablas dinamicas</span>
-            <span class="badge badge-neutral">Formulas avanzadas</span>
-            <span class="badge badge-neutral">Power Query</span>
-            <span class="badge badge-neutral">Dashboards</span>
-            <span class="badge badge-neutral">Macros y VBA</span>
-          </div>
-        </div>
-        <div class="service-card fade-in-scale stagger" style="--i:1">
-          <div class="service-icon service-icon-ia">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 1 4 4c0 1.95-1.4 3.58-3.25 3.93"/><path d="M8.24 4.47A4 4 0 0 1 12 2"/><circle cx="12" cy="12" r="3"/><path d="M12 16v6"/><path d="M8 22h8"/><path d="M17 12h5"/><path d="M2 12h5"/><path d="M12 2v4"/></svg>
-          </div>
-          <h3 class="headline-sm">Inteligencia Artificial Aplicada</h3>
-          <p class="body-md">ChatGPT, Copilot y herramientas de IA que ya estan cambiando la forma de trabajar. Ensenamos a tu equipo a usarlas con criterio y seguridad.</p>
-          <div class="service-topics">
-            <span class="badge badge-neutral">ChatGPT para negocios</span>
-            <span class="badge badge-neutral">Microsoft Copilot</span>
-            <span class="badge badge-neutral">Prompting efectivo</span>
-            <span class="badge badge-neutral">Automatizacion con IA</span>
-          </div>
-        </div>
-        <div class="service-card fade-in-scale stagger" style="--i:2">
-          <div class="service-icon service-icon-auto">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.375 2.625a2.121 2.121 0 1 1 3 3L12 15l-4 1 1-4Z"/></svg>
-          </div>
-          <h3 class="headline-sm">Automatizacion de Procesos</h3>
-          <p class="body-md">Power Automate, scripts y flujos de trabajo que eliminan tareas manuales. Menos errores, mas tiempo para lo que importa.</p>
-          <div class="service-topics">
-            <span class="badge badge-neutral">Power Automate</span>
-            <span class="badge badge-neutral">Flujos de trabajo</span>
-            <span class="badge badge-neutral">Integraciones</span>
-          </div>
-        </div>
-        <div class="service-card fade-in-scale stagger" style="--i:3">
-          <div class="service-icon service-icon-dash">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 16l4-8 4 4 4-8"/></svg>
-          </div>
-          <h3 class="headline-sm">Datos y Dashboards</h3>
-          <p class="body-md">Power BI y visualizaciones que convierten numeros confusos en decisiones claras. Tu equipo aprendera a contar historias con datos.</p>
-          <div class="service-topics">
-            <span class="badge badge-neutral">Power BI</span>
-            <span class="badge badge-neutral">Visualizacion de datos</span>
-            <span class="badge badge-neutral">KPIs y metricas</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- METHODOLOGY -->
-  <section class="section section-alt" id="metodologia">
-    <div class="container">
-      <div class="section-header fade-in">
-        <span class="badge badge-info">Nuestra metodologia</span>
-        <h2 class="headline-md">Aprender haciendo, no solo viendo</h2>
-        <p class="subtitle">Cada capacitacion esta disenada para que tu equipo aplique lo aprendido desde la primera sesion. Nada de teoria que queda en el olvido.</p>
-      </div>
-      <div class="method-steps">
-        <div class="method-step card fade-in stagger" style="--i:0">
-          <div class="step-number">1</div>
-          <h3 class="headline-sm">Diagnostico</h3>
-          <p class="body-md">Entendemos como trabaja tu equipo hoy, que herramientas usan y donde estan los cuellos de botella. No vendemos cursos genericos.</p>
-        </div>
-        <div class="method-step card fade-in stagger" style="--i:1">
-          <div class="step-number">2</div>
-          <h3 class="headline-sm">Capacitacion practica</h3>
-          <p class="body-md">Sesiones en vivo con ejercicios basados en datos reales de tu empresa. Tu equipo aprende resolviendo sus propios problemas.</p>
-        </div>
-        <div class="method-step card fade-in stagger" style="--i:2">
-          <div class="step-number">3</div>
-          <h3 class="headline-sm">Acompanamiento</h3>
-          <p class="body-md">Despues de la capacitacion, seguimos disponibles para resolver dudas y asegurar que el conocimiento se aplique en el dia a dia.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- COURSES CATALOG -->
-  <section class="section" id="capacitaciones">
-    <div class="container">
-      <div class="section-header fade-in">
-        <span class="badge badge-info">Catalogo de capacitaciones</span>
-        <h2 class="headline-md">Programas disenados para PyMEs</h2>
-        <p class="subtitle">Cada programa se adapta al nivel y necesidades de tu equipo. Desde lo basico hasta lo avanzado.</p>
-      </div>
-      <div class="courses-grid">
-
-        <div class="course-card fade-in">
-          <div class="course-cover course-cover-excel">
-            <span class="course-cover-label badge badge-success">Popular</span>
-            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#156B47" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/><path d="M3 9h18"/><path d="M3 15h18"/></svg>
-          </div>
-          <div class="course-body">
-            <h3 class="headline-sm">Excel: De cero a productivo</h3>
-            <p class="body-md">Domina las funciones esenciales de Excel que todo profesional necesita. Formulas, tablas, graficos y atajos que ahorran horas.</p>
-            <div class="course-meta">
-              <span class="course-meta-item">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-                8 horas
-              </span>
-              <span class="course-meta-item">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
-                Principiante
-              </span>
-            </div>
-            <a href="#contacto" class="btn btn-secondary" style="width: 100%;">Solicitar informacion</a>
-          </div>
-        </div>
-
-        <div class="course-card fade-in">
-          <div class="course-cover course-cover-excel" style="background: linear-gradient(135deg, #d4ede0 0%, #b8e0c8 100%);">
-            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#156B47" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 16l4-8 4 4 4-8"/></svg>
-          </div>
-          <div class="course-body">
-            <h3 class="headline-sm">Excel Avanzado y Power Query</h3>
-            <p class="body-md">Tablas dinamicas, Power Query, formulas avanzadas y dashboards. Para equipos que ya usan Excel y quieren ir al siguiente nivel.</p>
-            <div class="course-meta">
-              <span class="course-meta-item">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-                12 horas
-              </span>
-              <span class="course-meta-item">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
-                Intermedio
-              </span>
-            </div>
-            <a href="#contacto" class="btn btn-secondary" style="width: 100%;">Solicitar informacion</a>
-          </div>
-        </div>
-
-        <div class="course-card fade-in">
-          <div class="course-cover course-cover-ia">
-            <span class="course-cover-label badge badge-info">Nuevo</span>
-            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#0D15B2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 1 4 4c0 1.95-1.4 3.58-3.25 3.93"/><circle cx="12" cy="12" r="3"/><path d="M12 16v6"/><path d="M8 22h8"/><path d="M17 12h5"/><path d="M2 12h5"/></svg>
-          </div>
-          <div class="course-body">
-            <h3 class="headline-sm">ChatGPT para tu empresa</h3>
-            <p class="body-md">Aprende a usar ChatGPT para redactar, analizar datos, crear contenido y automatizar tareas. Con casos reales de negocio.</p>
-            <div class="course-meta">
-              <span class="course-meta-item">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-                6 horas
-              </span>
-              <span class="course-meta-item">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
-                Todos los niveles
-              </span>
-            </div>
-            <a href="#contacto" class="btn btn-secondary" style="width: 100%;">Solicitar informacion</a>
-          </div>
-        </div>
-
-        <div class="course-card fade-in">
-          <div class="course-cover course-cover-copilot">
-            <span class="course-cover-label badge badge-info">Nuevo</span>
-            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#0D15B2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 10l3 3 7-7"/></svg>
-          </div>
-          <div class="course-body">
-            <h3 class="headline-sm">Microsoft Copilot en accion</h3>
-            <p class="body-md">Copilot integrado en Word, Excel, PowerPoint y Outlook. Descubre como la IA de Microsoft puede multiplicar la productividad de tu equipo.</p>
-            <div class="course-meta">
-              <span class="course-meta-item">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-                8 horas
-              </span>
-              <span class="course-meta-item">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
-                Intermedio
-              </span>
-            </div>
-            <a href="#contacto" class="btn btn-secondary" style="width: 100%;">Solicitar informacion</a>
-          </div>
-        </div>
-
-        <div class="course-card fade-in">
-          <div class="course-cover course-cover-auto">
-            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#0BB3A4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.375 2.625a2.121 2.121 0 1 1 3 3L12 15l-4 1 1-4Z"/></svg>
-          </div>
-          <div class="course-body">
-            <h3 class="headline-sm">Automatiza tu oficina</h3>
-            <p class="body-md">Power Automate y flujos de trabajo inteligentes. Elimina tareas repetitivas y conecta tus herramientas en un solo flujo.</p>
-            <div class="course-meta">
-              <span class="course-meta-item">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-                10 horas
-              </span>
-              <span class="course-meta-item">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
-                Intermedio
-              </span>
-            </div>
-            <a href="#contacto" class="btn btn-secondary" style="width: 100%;">Solicitar informacion</a>
-          </div>
-        </div>
-
-        <div class="course-card fade-in">
-          <div class="course-cover course-cover-dash">
-            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#A85500" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/><path d="M9 12h6"/><path d="M12 9v6"/></svg>
-          </div>
-          <div class="course-body">
-            <h3 class="headline-sm">Power BI para decisiones</h3>
-            <p class="body-md">Crea dashboards interactivos que transforman los datos de tu empresa en insights accionables. Sin necesidad de ser programador.</p>
-            <div class="course-meta">
-              <span class="course-meta-item">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-                12 horas
-              </span>
-              <span class="course-meta-item">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
-                Intermedio
-              </span>
-            </div>
-            <a href="#contacto" class="btn btn-secondary" style="width: 100%;">Solicitar informacion</a>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- WHY SINCERO (FEATURES) -->
-  <section class="section section-dark" id="nosotros">
-    <div class="container">
-      <div class="section-header fade-in">
-        <span class="badge badge-info">Por que Sincero</span>
-        <h2 class="headline-md">Tu aliado tecnologico, no otro proveedor mas</h2>
-        <p class="subtitle">Entendemos la realidad de las PyMEs en Latinoamerica. No imponemos soluciones — acompanamos el proceso de adopcion tecnologica paso a paso.</p>
-      </div>
-      <div class="features-grid">
-        <div class="feature-card fade-in">
-          <div class="feature-icon">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
-          </div>
-          <h3 class="headline-sm">Contenido a medida</h3>
-          <p class="body-md">Cada capacitacion se adapta a los procesos, datos y retos reales de tu empresa. Nada de ejemplos genericos.</p>
-        </div>
-        <div class="feature-card fade-in">
-          <div class="feature-icon">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-          </div>
-          <h3 class="headline-sm">Equipos reales</h3>
-          <p class="body-md">Trabajamos con los equipos que usan las herramientas a diario — no solo con gerentes o directivos.</p>
-        </div>
-        <div class="feature-card fade-in">
-          <div class="feature-icon">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
-          </div>
-          <h3 class="headline-sm">Resultados rapidos</h3>
-          <p class="body-md">Desde la primera sesion, tu equipo aplica lo aprendido. No prometemos transformaciones magicas — prometemos herramientas utiles hoy.</p>
-        </div>
-        <div class="feature-card fade-in">
-          <div class="feature-icon">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-          </div>
-          <h3 class="headline-sm">Soporte continuo</h3>
-          <p class="body-md">Despues de cada programa, seguimos disponibles para dudas, ajustes y seguimiento. No desaparecemos al terminar.</p>
-        </div>
-        <div class="feature-card fade-in">
-          <div class="feature-icon">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
-          </div>
-          <h3 class="headline-sm">Formato flexible</h3>
-          <p class="body-md">Presencial, virtual o hibrido. Sesiones de medio dia o programas de varias semanas. Nos adaptamos a tu operacion.</p>
-        </div>
-        <div class="feature-card fade-in">
-          <div class="feature-icon">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-          </div>
-          <h3 class="headline-sm">Contexto Latam</h3>
-          <p class="body-md">Conocemos las realidades, presupuestos y tiempos de las PyMEs en la region. Hablamos tu idioma — literal y figurativamente.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- TESTIMONIALS -->
-  <section class="section section-alt">
-    <div class="container">
-      <div class="section-header fade-in">
-        <span class="badge badge-info">Testimonios</span>
-        <h2 class="headline-md">Lo que dicen nuestros clientes</h2>
-        <p class="subtitle">Empresas reales, resultados concretos.</p>
-      </div>
-      <div class="testimonials-grid">
-        <div class="testimonial-card fade-in">
-          <p class="testimonial-quote">"Antes perdiamos un dia entero consolidando reportes en Excel. Despues de la capacitacion, lo hacemos en 20 minutos con Power Query. El retorno fue inmediato."</p>
-          <div class="testimonial-author">
-            <div class="testimonial-avatar">MR</div>
-            <div class="testimonial-info">
-              <span class="testimonial-name">Maria Rodriguez</span>
-              <span class="testimonial-role">Gerente de Operaciones, LogiPak</span>
+            <!-- CTAs -->
+            <div class="flex flex-wrap items-center gap-4">
+              <a href="CALENDLY_URL_PLACEHOLDER" class="btn-primary hero-cta" target="_blank" rel="noopener">
+                Agenda una llamada
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+              <a href="#servicios" class="btn-ghost hero-cta">
+                Ver servicios
+              </a>
             </div>
           </div>
-        </div>
-        <div class="testimonial-card fade-in">
-          <p class="testimonial-quote">"Lo mejor de Sincero es que no fue un curso generico. Usaron nuestros propios datos y procesos como base. Mi equipo salio aplicando todo desde el dia uno."</p>
-          <div class="testimonial-author">
-            <div class="testimonial-avatar">CF</div>
-            <div class="testimonial-info">
-              <span class="testimonial-name">Carlos Fuentes</span>
-              <span class="testimonial-role">Director General, Distribuidora Andina</span>
-            </div>
-          </div>
-        </div>
-        <div class="testimonial-card fade-in">
-          <p class="testimonial-quote">"La capacitacion en ChatGPT fue un antes y un despues. Mi equipo de ventas ahora genera propuestas en la mitad del tiempo y con mejor calidad."</p>
-          <div class="testimonial-author">
-            <div class="testimonial-avatar">LP</div>
-            <div class="testimonial-info">
-              <span class="testimonial-name">Laura Perez</span>
-              <span class="testimonial-role">Jefa Comercial, TechSoluciones</span>
+
+          <!-- 3D Visual -->
+          <div class="hero-visual hidden lg:flex items-center justify-center" id="hero-visual" aria-hidden="true" style="perspective: 1000px;">
+            <div class="hero-mockup">
+              <div class="mockup-card">
+                <div class="mockup-header">
+                  <div class="flex gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-full" style="background:rgba(255,255,255,0.15)"></span>
+                    <span class="w-2.5 h-2.5 rounded-full" style="background:rgba(255,255,255,0.15)"></span>
+                    <span class="w-2.5 h-2.5 rounded-full" style="background:rgba(255,255,255,0.15)"></span>
+                  </div>
+                  <span class="mockup-title">Dashboard</span>
+                </div>
+                <div class="mockup-body">
+                  <div class="mockup-chart">
+                    <div class="chart-bar" style="height:30%"></div>
+                    <div class="chart-bar" style="height:50%"></div>
+                    <div class="chart-bar active" style="height:78%"></div>
+                    <div class="chart-bar" style="height:55%"></div>
+                    <div class="chart-bar active" style="height:92%"></div>
+                    <div class="chart-bar" style="height:40%"></div>
+                    <div class="chart-bar" style="height:65%"></div>
+                  </div>
+                  <div class="mockup-stats">
+                    <div class="stat-line"></div>
+                    <div class="stat-line short"></div>
+                    <div class="stat-line med"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="hero-float float-1"></div>
+              <div class="hero-float float-2"></div>
+              <div class="hero-float float-3"></div>
             </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- CTA SECTION -->
-  <section class="section section-dark cta-section">
-    <div class="container fade-in">
-      <h2 class="headline-md">Lleva a tu equipo al siguiente nivel</h2>
-      <p class="subtitle">Agenda una consulta gratuita y disenamos juntos el programa ideal para tu empresa.</p>
-      <a href="#contacto" class="btn btn-primary btn-lg">Agendar consulta gratuita</a>
-    </div>
-  </section>
+    <!-- ==================== PROBLEMA / DOLOR ==================== -->
+    <section id="problema" class="py-20 lg:py-28 bg-white">
+      <div class="max-w-site mx-auto px-6 lg:px-12">
+        <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+          <!-- Left column -->
+          <div class="pain-text">
+            <p class="text-brand-primary text-xs font-semibold tracking-widest uppercase mb-4">El desafío</p>
+            <h2 class="text-brand-ink font-semibold leading-tight mb-6" style="font-size: clamp(1.75rem, 4vw, 2.5rem);">
+              Tu empresa crece.<br>Tus herramientas, no.
+            </h2>
+            <p class="text-brand-neutral leading-relaxed max-w-md" style="font-size: clamp(0.9rem, 1.5vw, 1rem);">
+              Las PyMEs en LATAM enfrentan un reto que no se resuelve con más software — se resuelve con la estrategia y capacitación correctas. La consultoría estratégica y la transformación digital no son lujos; son la ventaja competitiva que necesitas.
+            </p>
+          </div>
 
-  <!-- CONTACT -->
-  <section class="section" id="contacto">
-    <div class="container">
-      <div class="section-header fade-in">
-        <span class="badge badge-info">Contacto</span>
-        <h2 class="headline-md">Hablemos de lo que tu equipo necesita</h2>
-        <p class="subtitle">Cuentanos sobre tu empresa y te proponemos un plan de capacitacion a medida. Sin compromiso.</p>
-      </div>
-      <div class="contact-grid">
-        <div class="contact-info fade-in-left">
-          <div class="contact-item">
-            <div class="contact-icon">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-            </div>
-            <div class="contact-detail">
-              <h4>Correo electronico</h4>
-              <p>hola@sincero.lat</p>
+          <!-- Right column: pain badges card -->
+          <div class="pain-cards">
+            <div class="bg-brand-surface-alt border border-black/[0.06] rounded-brand-lg p-8 lg:p-10">
+              <p class="text-brand-neutral/60 text-sm font-medium mb-6">Lo que escuchamos de equipos como el tuyo:</p>
+              <div class="flex flex-wrap gap-3">
+                <span class="pain-badge highlighted">Herramientas sin adopción real</span>
+                <span class="pain-badge">Decisiones sin datos</span>
+                <span class="pain-badge">Tareas manuales repetitivas</span>
+                <span class="pain-badge highlighted">Equipos sin capacitación</span>
+                <span class="pain-badge">Procesos lentos</span>
+                <span class="pain-badge">Tecnología subutilizada</span>
+              </div>
             </div>
           </div>
-          <div class="contact-item">
-            <div class="contact-icon">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-            </div>
-            <div class="contact-detail">
-              <h4>WhatsApp</h4>
-              <p>+52 55 1234 5678</p>
-            </div>
-          </div>
-          <div class="contact-item">
-            <div class="contact-icon">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            </div>
-            <div class="contact-detail">
-              <h4>Ubicacion</h4>
-              <p>Latinoamerica — servicio presencial y remoto</p>
-            </div>
-          </div>
-          <div style="margin-top: 16px; padding: 24px; background-color: var(--surface-secondary); border-radius: var(--rounded-lg);">
-            <p class="body-md" style="color: var(--neutral);"><strong style="color: var(--ink); font-weight: 500;">Consulta gratuita.</strong> Conversamos 30 minutos para entender tu empresa y te proponemos un plan sin costo ni compromiso.</p>
-          </div>
-        </div>
-        <form class="contact-form fade-in-right" onsubmit="event.preventDefault(); alert('Gracias por tu mensaje. Te contactaremos pronto.');">
-          <div class="contact-form-row">
-            <div class="input-group">
-              <label for="name">Nombre</label>
-              <input type="text" id="name" placeholder="Tu nombre completo">
-            </div>
-            <div class="input-group">
-              <label for="company">Empresa</label>
-              <input type="text" id="company" placeholder="Nombre de tu empresa">
-            </div>
-          </div>
-          <div class="input-group">
-            <label for="email">Correo electronico</label>
-            <input type="email" id="email" placeholder="tu@empresa.com">
-          </div>
-          <div class="input-group">
-            <label for="interest">Que te interesa</label>
-            <select id="interest">
-              <option value="" disabled selected>Selecciona un tema</option>
-              <option>Excel Empresarial</option>
-              <option>Inteligencia Artificial (ChatGPT, Copilot)</option>
-              <option>Automatizacion de Procesos</option>
-              <option>Power BI y Dashboards</option>
-              <option>Programa a medida</option>
-              <option>No estoy seguro — quiero que me asesoren</option>
-            </select>
-          </div>
-          <div class="input-group">
-            <label for="message">Cuentanos mas (opcional)</label>
-            <textarea id="message" placeholder="Tamano de tu equipo, retos principales, objetivos..."></textarea>
-          </div>
-          <button type="submit" class="btn btn-primary btn-lg">Enviar mensaje</button>
-        </form>
-      </div>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <div class="navbar-logo">sincero<span style="color: var(--primary);">.</span></div>
-          <p>Aliado tecnologico de PyMEs en Latinoamerica. Capacitacion empresarial en Excel, IA y herramientas digitales que generan resultados reales.</p>
-        </div>
-        <div class="footer-col">
-          <h4>Servicios</h4>
-          <ul>
-            <li><a href="#servicios">Excel Empresarial</a></li>
-            <li><a href="#servicios">IA Aplicada</a></li>
-            <li><a href="#servicios">Automatizacion</a></li>
-            <li><a href="#servicios">Power BI</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Empresa</h4>
-          <ul>
-            <li><a href="#nosotros">Nosotros</a></li>
-            <li><a href="#metodologia">Metodologia</a></li>
-            <li><a href="#capacitaciones">Capacitaciones</a></li>
-            <li><a href="#contacto">Contacto</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Recursos</h4>
-          <ul>
-            <li><a href="#">Blog</a></li>
-            <li><a href="#">Guias gratuitas</a></li>
-            <li><a href="#">FAQ</a></li>
-            <li><a href="#">Aviso de privacidad</a></li>
-          </ul>
         </div>
       </div>
-      <div class="footer-bottom">
-        <span>&copy; 2026 Sincero. Todos los derechos reservados.</span>
-        <span>Hecho con dedicacion para Latinoamerica.</span>
+    </section>
+
+    <hr class="section-divider">
+
+    <!-- ==================== SOLUCION / PROPUESTA DE VALOR ==================== -->
+    <section id="servicios" class="py-20 lg:py-28 bg-brand-surface-alt">
+      <div class="max-w-site mx-auto px-6 lg:px-12">
+        <!-- Section header -->
+        <div class="text-center mb-16 lg:mb-20">
+          <p class="text-brand-primary text-xs font-semibold tracking-widest uppercase mb-4">Nuestra solución</p>
+          <h2 class="text-brand-ink font-semibold leading-tight mx-auto" style="font-size: clamp(1.75rem, 4vw, 2.5rem); max-width: 600px;">
+            Acompañamiento integral para tu transformación digital
+          </h2>
+        </div>
+
+        <!-- Features grid -->
+        <div class="grid md:grid-cols-3 gap-6 lg:gap-8 features-grid">
+          <!-- Feature 1: Capacitacion -->
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+              </svg>
+            </div>
+            <h3 class="text-brand-ink font-semibold text-xl mb-3">Capacitación Práctica</h3>
+            <p class="text-brand-neutral text-sm leading-relaxed mb-4">Talleres en Excel, IA y herramientas digitales diseñados para tu industria. Tu equipo aprende haciendo, no leyendo manuales.</p>
+            <div class="feature-metric">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+              90% de adopción en el primer mes
+            </div>
+          </div>
+
+          <!-- Feature 2: Consultoria -->
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/>
+                <path d="M21 3v5h-5"/>
+                <path d="M12 7v5l3 3"/>
+              </svg>
+            </div>
+            <h3 class="text-brand-ink font-semibold text-xl mb-3">Consultoría Estratégica</h3>
+            <p class="text-brand-neutral text-sm leading-relaxed mb-4">Diagnóstico de procesos y hoja de ruta digital personalizada. Decisiones basadas en datos, no en intuición. Optimización financiera real para tu negocio.</p>
+            <div class="feature-metric">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+              Reduce 40% el tiempo de decisión
+            </div>
+          </div>
+
+          <!-- Feature 3: Implementacion -->
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="6" width="20" height="12" rx="2"/>
+                <path d="M12 12h.01"/>
+                <path d="M17 12h.01"/>
+                <path d="M7 12h.01"/>
+              </svg>
+            </div>
+            <h3 class="text-brand-ink font-semibold text-xl mb-3">Implementación Tecnológica</h3>
+            <p class="text-brand-neutral text-sm leading-relaxed mb-4">Configuramos y conectamos las herramientas que tu empresa realmente necesita. Sin excesos, sin complejidad. Transformación digital para empresas medianas.</p>
+            <div class="feature-metric">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+              Ahorra 15+ horas semanales por equipo
+            </div>
+          </div>
+        </div>
+
+        <!-- Nosotros (about) anchor -->
+        <div id="nosotros" class="mt-20 lg:mt-28 text-center max-w-2xl mx-auto">
+          <p class="text-brand-primary text-xs font-semibold tracking-widest uppercase mb-4">Sobre Sincero</p>
+          <p class="text-brand-neutral leading-relaxed" style="font-size: clamp(1rem, 1.8vw, 1.125rem);">
+            Sincero es el aliado tecnológico de PyMEs en Latinoamérica. No somos la frialdad de una gran consultora ni la improvisación de una startup. Somos el colega experto que habla claro y te ayuda a avanzar — con capacitación práctica, estrategia basada en datos y acompañamiento real.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CALL TO ACTION ==================== -->
+    <section id="cta" class="py-20 lg:py-28 bg-white">
+      <div class="max-w-site mx-auto px-6 lg:px-12">
+        <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+          <!-- Left: copy -->
+          <div class="cta-content">
+            <h2 class="text-brand-ink font-semibold leading-tight mb-6" style="font-size: clamp(1.75rem, 4vw, 2.5rem);">
+              Descubre dónde se <span class="cta-accent">frena</span> tu crecimiento
+            </h2>
+            <p class="text-brand-neutral leading-relaxed mb-8 max-w-md">
+              Agenda una llamada de diagnóstico de 20 minutos. Sin compromiso, sin letra chica — te mostramos por dónde empezar.
+            </p>
+            <a href="CALENDLY_URL_PLACEHOLDER" class="btn-primary" target="_blank" rel="noopener">
+              Agenda tu diagnóstico gratuito
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </div>
+
+          <!-- Right: abstract graphic -->
+          <div class="cta-graphic flex items-center justify-center" aria-hidden="true">
+            <svg viewBox="0 0 400 400" class="w-full max-w-sm opacity-80">
+              <circle cx="200" cy="200" r="190" fill="none" stroke="#E8E8E8" stroke-width="1"/>
+              <circle cx="200" cy="200" r="155" fill="none" stroke="#E8E8E8" stroke-width="1"/>
+              <circle cx="200" cy="200" r="120" fill="none" stroke="#E8E8E8" stroke-width="1"/>
+              <circle cx="200" cy="200" r="85" fill="none" stroke="#E8E8E8" stroke-width="1"/>
+              <circle cx="200" cy="200" r="50" fill="none" stroke="#E8E8E8" stroke-width="1"/>
+              <line x1="200" y1="10" x2="200" y2="390" stroke="#F0F0F0" stroke-width="0.5"/>
+              <line x1="10" y1="200" x2="390" y2="200" stroke="#F0F0F0" stroke-width="0.5"/>
+              <circle cx="200" cy="200" r="6" fill="#0BB3A4" class="cta-pulse"/>
+              <circle cx="200" cy="200" r="16" fill="none" stroke="#0BB3A4" stroke-width="1.5" opacity="0.3" class="cta-pulse-ring"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-divider">
+
+    <!-- ==================== SOCIAL PROOF ==================== -->
+    <section id="casos" class="py-20 lg:py-28 bg-white">
+      <div class="max-w-site mx-auto px-6 lg:px-12">
+        <div class="text-center mb-12">
+          <h2 class="text-brand-ink font-semibold leading-tight" style="font-size: clamp(1.5rem, 3.5vw, 2rem);">
+            Empresas que ya confían en Sincero
+          </h2>
+        </div>
+
+        <!-- Testimonial carousel -->
+        <div class="max-w-2xl mx-auto mb-16">
+          <!-- Controls -->
+          <div class="flex justify-end gap-3 mb-6">
+            <button id="prev-testimonial" class="carousel-btn" aria-label="Testimonio anterior">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <button id="next-testimonial" class="carousel-btn" aria-label="Siguiente testimonio">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+
+          <!-- Slides -->
+          <div class="testimonial-carousel" role="region" aria-label="Testimonios de clientes">
+            <!-- Slide 1 -->
+            <div class="testimonial-slide active testimonial-card">
+              <blockquote>
+                <p class="text-brand-ink text-lg lg:text-xl leading-relaxed mb-8">
+                  "[PLACEHOLDER — reemplazar con testimonio real] La capacitación en Excel e IA transformó la forma en que nuestro equipo trabaja. Resultados visibles en el primer mes."
+                </p>
+                <footer class="flex items-center gap-4">
+                  <div class="w-12 h-12 rounded-full bg-brand-surface-alt flex items-center justify-center text-brand-neutral/50 text-sm font-medium">
+                    <!-- [TESTIMONIO 1] — Reemplazar foto -->
+                    T1
+                  </div>
+                  <div>
+                    <p class="text-brand-ink font-medium text-sm">[PLACEHOLDER — Nombre del cliente]</p>
+                    <p class="text-brand-neutral/60 text-xs">[PLACEHOLDER — Cargo, Empresa]</p>
+                  </div>
+                </footer>
+              </blockquote>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="testimonial-slide testimonial-card">
+              <blockquote>
+                <p class="text-brand-ink text-lg lg:text-xl leading-relaxed mb-8">
+                  "[PLACEHOLDER — reemplazar con testimonio real] Sincero nos ayudó a pasar de hojas de cálculo desordenadas a un sistema de datos que realmente usamos para tomar decisiones."
+                </p>
+                <footer class="flex items-center gap-4">
+                  <div class="w-12 h-12 rounded-full bg-brand-surface-alt flex items-center justify-center text-brand-neutral/50 text-sm font-medium">
+                    T2
+                  </div>
+                  <div>
+                    <p class="text-brand-ink font-medium text-sm">[PLACEHOLDER — Nombre del cliente]</p>
+                    <p class="text-brand-neutral/60 text-xs">[PLACEHOLDER — Cargo, Empresa]</p>
+                  </div>
+                </footer>
+              </blockquote>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="testimonial-slide testimonial-card">
+              <blockquote>
+                <p class="text-brand-ink text-lg lg:text-xl leading-relaxed mb-8">
+                  "[PLACEHOLDER — reemplazar con testimonio real] No solo nos dieron herramientas — nos enseñaron a usarlas. Hoy somos un equipo más eficiente y autónomo."
+                </p>
+                <footer class="flex items-center gap-4">
+                  <div class="w-12 h-12 rounded-full bg-brand-surface-alt flex items-center justify-center text-brand-neutral/50 text-sm font-medium">
+                    T3
+                  </div>
+                  <div>
+                    <p class="text-brand-ink font-medium text-sm">[PLACEHOLDER — Nombre del cliente]</p>
+                    <p class="text-brand-neutral/60 text-xs">[PLACEHOLDER — Cargo, Empresa]</p>
+                  </div>
+                </footer>
+              </blockquote>
+            </div>
+          </div>
+        </div>
+
+        <!-- Client logos strip -->
+        <div class="logo-strip">
+          <!-- [LOGO CLIENTE 1..6] — Reemplazar con logos reales -->
+          <div class="client-logo">[LOGO 1]</div>
+          <div class="client-logo">[LOGO 2]</div>
+          <div class="client-logo">[LOGO 3]</div>
+          <div class="client-logo">[LOGO 4]</div>
+          <div class="client-logo">[LOGO 5]</div>
+          <div class="client-logo">[LOGO 6]</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer id="contacto" class="bg-brand-deep border-t border-white/5 pt-16 pb-8">
+    <div class="max-w-site mx-auto px-6 lg:px-12">
+      <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-10 mb-12">
+        <!-- Logo + description -->
+        <div class="col-span-2 md:col-span-4 lg:col-span-1 mb-4 lg:mb-0">
+          <!-- [LOGO SINCERO] — Reemplazar con SVG del logo real -->
+          <a href="#inicio" class="text-xl font-semibold text-brand-primary tracking-wide inline-block mb-4">SINCERO</a>
+          <p class="text-white/50 text-sm leading-relaxed max-w-xs">
+            Tu aliado tecnológico en Latinoamérica. Capacitación, consultoría y soluciones digitales para PyMEs.
+          </p>
+        </div>
+
+        <!-- Servicios -->
+        <div>
+          <p class="footer-heading">Servicios</p>
+          <a href="#servicios" class="footer-link">Capacitación</a>
+          <a href="#servicios" class="footer-link">Consultoría</a>
+          <a href="#servicios" class="footer-link">Implementación</a>
+        </div>
+
+        <!-- Empresa -->
+        <div>
+          <p class="footer-heading">Empresa</p>
+          <a href="#nosotros" class="footer-link">Nosotros</a>
+          <a href="#casos" class="footer-link">Casos</a>
+          <a href="#" class="footer-link">Blog</a>
+        </div>
+
+        <!-- Contacto -->
+        <div>
+          <p class="footer-heading">Contacto</p>
+          <a href="mailto:contacto@sinceroconsulting.com" class="footer-link">contacto@sinceroconsulting.com</a>
+          <a href="CALENDLY_URL_PLACEHOLDER" class="footer-link" target="_blank" rel="noopener">Agendar llamada</a>
+        </div>
+
+        <!-- Legal -->
+        <div>
+          <p class="footer-heading">Legal</p>
+          <a href="#" class="footer-link">Privacidad</a>
+          <a href="#" class="footer-link">Términos</a>
+        </div>
+      </div>
+
+      <!-- Divider -->
+      <div class="border-t border-white/10 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <!-- Social icons -->
+        <div class="flex gap-3">
+          <!-- LinkedIn -->
+          <a href="#" class="social-icon" aria-label="LinkedIn" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/>
+              <rect x="2" y="9" width="4" height="12"/>
+              <circle cx="4" cy="4" r="2"/>
+            </svg>
+          </a>
+          <!-- Instagram -->
+          <a href="#" class="social-icon" aria-label="Instagram" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5"/>
+              <circle cx="12" cy="12" r="5"/>
+              <circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/>
+            </svg>
+          </a>
+          <!-- X / Twitter -->
+          <a href="#" class="social-icon" aria-label="X" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4l11.733 16h4.267l-11.733 -16z"/>
+              <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"/>
+            </svg>
+          </a>
+        </div>
+
+        <!-- Copyright -->
+        <p class="text-white/30 text-xs">
+          &copy; 2025 Sincero Consulting. Todos los derechos reservados.
+        </p>
       </div>
     </div>
   </footer>
 
-  <script>
-    // === AUTO-STAGGER: assign --i to grid children ===
-    document.querySelectorAll('.courses-grid, .features-grid, .testimonials-grid').forEach(grid => {
-      const children = grid.querySelectorAll(':scope > [class*="fade-in"]');
-      children.forEach((child, i) => {
-        child.classList.add('stagger');
-        child.style.setProperty('--i', i);
-      });
-    });
+  <!-- ==================== FAQ (visually hidden, SEO/GEO) ==================== -->
+  <section class="sr-only" aria-label="Preguntas frecuentes sobre Sincero Consulting">
+    <h2>Preguntas frecuentes</h2>
 
-    // === ADD TILT-CARD to interactive cards ===
-    document.querySelectorAll('.service-card, .course-card, .testimonial-card').forEach(card => {
-      card.classList.add('tilt-card');
-    });
+    <div>
+      <h3>¿Qué es Sincero Consulting?</h3>
+      <p>Sincero Consulting es una consultora tecnológica especializada en acompañar a pequeñas y medianas empresas en Latinoamérica en su transformación digital. Ofrece capacitación práctica en herramientas como Excel e inteligencia artificial, consultoría estratégica y soluciones tecnológicas adaptadas a cada negocio.</p>
+    </div>
 
-    // === NAVBAR ===
-    const navbar = document.getElementById('navbar');
+    <div>
+      <h3>¿En qué sectores trabaja Sincero?</h3>
+      <p>Sincero trabaja con PyMEs de diversos sectores en Latinoamérica, incluyendo retail, servicios financieros, manufactura, salud y educación. Su enfoque se adapta a las necesidades específicas de cada industria, priorizando herramientas digitales de alto impacto.</p>
+    </div>
 
-    // === HERO REFERENCES ===
-    const heroSection = document.querySelector('.hero');
-    const heroContent = document.getElementById('heroContent');
-    const hero3d = document.getElementById('hero3d');
-    const scrollIndicator = document.getElementById('scrollIndicator');
+    <div>
+      <h3>¿Cómo contratar a Sincero Consulting?</h3>
+      <p>Puedes contratar a Sincero Consulting agendando una llamada de diagnóstico gratuita de 20 minutos a través de su sitio web. En esta llamada, un consultor evaluará las necesidades de tu empresa y propondrá un plan de acción personalizado sin compromiso.</p>
+    </div>
 
-    // === MOUSE TRACKING for hero 3D scene ===
-    let mouseX = 0, mouseY = 0, targetMX = 0, targetMY = 0;
-    document.addEventListener('mousemove', e => {
-      targetMX = (e.clientX / window.innerWidth - 0.5) * 2;
-      targetMY = (e.clientY / window.innerHeight - 0.5) * 2;
-    });
+    <div>
+      <h3>¿Cuánto cuesta una consultoría con Sincero?</h3>
+      <p>El costo de una consultoría con Sincero varía según el alcance del proyecto y las necesidades específicas de cada empresa. Sincero ofrece una llamada de diagnóstico gratuita para evaluar tu situación y presentar opciones adaptadas a tu presupuesto y objetivos.</p>
+    </div>
 
-    // Lerp utility
-    function lerp(a, b, t) { return a + (b - a) * t; }
+    <div>
+      <h3>¿Dónde opera Sincero Consulting?</h3>
+      <p>Sincero Consulting opera en toda Latinoamérica, con servicios tanto presenciales como remotos. Su equipo trabaja con empresas en Colombia, México, Argentina, Chile, Perú y otros países de la región, ofreciendo acompañamiento continuo sin importar la ubicación.</p>
+    </div>
+  </section>
 
-    // === 3D CARD TILT on mouse ===
-    document.querySelectorAll('.tilt-card').forEach(card => {
-      card.addEventListener('mousemove', e => {
-        const rect = card.getBoundingClientRect();
-        const x = (e.clientX - rect.left) / rect.width - 0.5;
-        const y = (e.clientY - rect.top) / rect.height - 0.5;
-        card.style.transform =
-          'perspective(600px) rotateY(' + (x * 12) + 'deg) rotateX(' + (-y * 12) + 'deg) scale(1.02)';
-      });
-      card.addEventListener('mouseleave', () => {
-        card.style.transform = 'perspective(600px) rotateY(0) rotateX(0) scale(1)';
-      });
-    });
+  <!-- ==================== JSON-LD SCHEMAS ==================== -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Sincero Consulting",
+    "url": "https://sinceroconsulting.com",
+    "logo": "[LOGO SINCERO URL]",
+    "description": "Aliado tecnológico de PyMEs en Latinoamérica. Capacitación empresarial en herramientas digitales como Excel e IA, consultoría estratégica y transformación digital.",
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "sales",
+      "availableLanguage": ["Spanish", "English"]
+    },
+    "sameAs": []
+  }
+  </script>
 
-    // === SCROLL + MOUSE ANIMATION LOOP ===
-    let ticking = false;
-    function onFrame() {
-      const scrollY = window.scrollY;
-      const heroH = heroSection.offsetHeight;
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Sincero Consulting",
+    "url": "https://sinceroconsulting.com",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "https://sinceroconsulting.com/?s={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
 
-      // Navbar
-      navbar.classList.toggle('scrolled', scrollY > 10);
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Sincero Consulting",
+    "description": "Consultoría tecnológica y capacitación empresarial para PyMEs en Latinoamérica. Especialistas en transformación digital, Excel e inteligencia artificial.",
+    "url": "https://sinceroconsulting.com",
+    "areaServed": {
+      "@type": "Place",
+      "name": "Latin America"
+    },
+    "serviceType": ["Consultoría estratégica", "Capacitación empresarial", "Transformación digital", "Implementación tecnológica"]
+  }
+  </script>
 
-      // Smooth mouse interpolation
-      mouseX = lerp(mouseX, targetMX, 0.06);
-      mouseY = lerp(mouseY, targetMY, 0.06);
-
-      // Hero parallax + 3D mouse response
-      if (scrollY < heroH) {
-        const progress = scrollY / heroH;
-
-        // Content parallax
-        heroContent.style.opacity = Math.max(0, 1 - progress * 1.8);
-        heroContent.style.transform =
-          'translate3d(0,' + (scrollY * 0.4) + 'px,0) rotateX(' + (progress * 3) + 'deg)';
-
-        // 3D scene responds to mouse + scroll
-        if (hero3d) {
-          hero3d.style.transform =
-            'translate3d(' + (mouseX * 20) + 'px,' + (mouseY * 15 + scrollY * 0.2) + 'px,0) ' +
-            'rotateX(' + (-mouseY * 5) + 'deg) rotateY(' + (mouseX * 5) + 'deg)';
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "¿Qué es Sincero Consulting?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sincero Consulting es una consultora tecnológica especializada en acompañar a pequeñas y medianas empresas en Latinoamérica en su transformación digital. Ofrece capacitación práctica en herramientas como Excel e inteligencia artificial, consultoría estratégica y soluciones tecnológicas adaptadas a cada negocio."
         }
-
-        // Scroll indicator
-        if (scrollIndicator) {
-          scrollIndicator.style.opacity = Math.max(0, 1 - progress * 4);
+      },
+      {
+        "@type": "Question",
+        "name": "¿En qué sectores trabaja Sincero?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sincero trabaja con PyMEs de diversos sectores en Latinoamérica, incluyendo retail, servicios financieros, manufactura, salud y educación. Su enfoque se adapta a las necesidades específicas de cada industria."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Cómo contratar a Sincero Consulting?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Puedes contratar a Sincero Consulting agendando una llamada de diagnóstico gratuita de 20 minutos a través de su sitio web. Un consultor evaluará las necesidades de tu empresa y propondrá un plan de acción personalizado."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Cuánto cuesta una consultoría con Sincero?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "El costo varía según el alcance del proyecto y las necesidades específicas de cada empresa. Sincero ofrece una llamada de diagnóstico gratuita para evaluar tu situación y presentar opciones adaptadas a tu presupuesto."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Dónde opera Sincero Consulting?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sincero Consulting opera en toda Latinoamérica, con servicios tanto presenciales como remotos. Trabaja con empresas en Colombia, México, Argentina, Chile, Perú y otros países de la región."
         }
       }
+    ]
+  }
+  </script>
 
-      // Active nav link
-      let current = '';
-      document.querySelectorAll('section[id]').forEach(section => {
-        if (scrollY >= section.offsetTop - 100) {
-          current = section.id;
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Sincero Consulting",
+    "description": "Consultoría tecnológica y capacitación empresarial para PyMEs en Latinoamérica.",
+    "url": "https://sinceroconsulting.com",
+    "email": "contacto@sinceroconsulting.com",
+    "areaServed": "Latin America",
+    "priceRange": "$$"
+  }
+  </script>
+
+  <!-- ==================== GSAP CDN ==================== -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+  (function() {
+    'use strict';
+
+    const motionOK = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const visited = localStorage.getItem('sincero-visited');
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    /* ---------- INTRO ANIMATION ---------- */
+    function initIntro() {
+      var overlay = document.getElementById('intro-overlay');
+      if (!overlay) return;
+
+      if (visited) {
+        overlay.style.display = 'none';
+        initHero(0);
+        initHeroParallax();
+        return;
+      }
+
+      if (!motionOK) {
+        overlay.style.display = 'none';
+        localStorage.setItem('sincero-visited', 'true');
+        initHero(0);
+        return;
+      }
+
+      var tl = gsap.timeline({
+        onComplete: function() {
+          overlay.style.display = 'none';
+          localStorage.setItem('sincero-visited', 'true');
         }
       });
-      document.querySelectorAll('.navbar-links a').forEach(link => {
-        link.classList.toggle('active', link.getAttribute('href') === '#' + current);
-      });
 
-      requestAnimationFrame(onFrame);
+      tl.to('#intro-logo', { opacity: 1, scale: 1, duration: 0.6, ease: 'power2.out' })
+        .from('#intro-logo', { scale: 0.85, duration: 0.6, ease: 'power2.out' }, '<')
+        .to('#intro-logo .logo-dot', { scale: 1.3, duration: 0.2, yoyo: true, repeat: 1 }, '-=0.1')
+        .to(overlay, { yPercent: -100, duration: 0.7, ease: 'power3.inOut' }, '+=0.25');
+
+      initHero(1.8);
+      initHeroParallax();
     }
-    requestAnimationFrame(onFrame);
 
-    // Scroll listener just to keep passive performance
-    window.addEventListener('scroll', () => {}, { passive: true });
+    /* ---------- HERO ANIMATIONS ---------- */
+    function initHero(delay) {
+      if (!motionOK) return;
 
-    // === MOBILE MENU ===
-    const hamburger = document.getElementById('hamburger');
-    const mobileNav = document.getElementById('mobileNav');
-    hamburger.addEventListener('click', () => mobileNav.classList.toggle('open'));
-    mobileNav.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => mobileNav.classList.remove('open'));
-    });
+      var tl = gsap.timeline({ delay: delay });
 
-    // === INTERSECTION OBSERVER: all scroll-reveal animations ===
-    const animSel = '.fade-in, .fade-in-left, .fade-in-right, .fade-in-scale, .fade-in-flip';
-    const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          revealObserver.unobserve(entry.target);
-        }
+      tl.from('.hero-line-inner', {
+        y: 80, opacity: 0, duration: 0.9,
+        stagger: 0.15, ease: 'power3.out'
+      })
+      .from('.hero-subtitle', {
+        y: 30, opacity: 0, duration: 0.7, ease: 'power3.out'
+      }, '-=0.4')
+      .from('.hero-cta', {
+        y: 20, opacity: 0, duration: 0.5,
+        stagger: 0.12, ease: 'power3.out'
+      }, '-=0.3');
+
+      initHeroShapes();
+    }
+
+    /* ---------- HERO FLOATING SHAPES ---------- */
+    function initHeroShapes() {
+      if (!motionOK) return;
+
+      document.querySelectorAll('.hero-shape').forEach(function(shape, i) {
+        gsap.to(shape, {
+          y: 'random(-40, 40)',
+          x: 'random(-30, 30)',
+          duration: 'random(5, 9)',
+          repeat: -1, yoyo: true,
+          ease: 'sine.inOut',
+          delay: i * 0.7
+        });
       });
-    }, { threshold: 0.08, rootMargin: '0px 0px -60px 0px' });
-    document.querySelectorAll(animSel).forEach(el => revealObserver.observe(el));
+    }
 
-    // === COUNTER ANIMATION ===
-    const counters = document.querySelectorAll('[data-count]');
-    let countersAnimated = false;
-    const counterObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting && !countersAnimated) {
-          countersAnimated = true;
-          counters.forEach(counter => {
-            const target = parseFloat(counter.dataset.count);
-            const suffix = counter.dataset.suffix || '';
-            const isDecimal = target % 1 !== 0;
-            const duration = 2000;
-            const start = performance.now();
-            function update(now) {
-              const elapsed = now - start;
-              const progress = Math.min(elapsed / duration, 1);
-              const eased = 1 - Math.pow(1 - progress, 3);
-              const val = eased * target;
-              counter.textContent = (isDecimal ? val.toFixed(1) : Math.floor(val)) + suffix;
-              if (progress < 1) requestAnimationFrame(update);
-            }
-            requestAnimationFrame(update);
+    /* ---------- HERO 3D PARALLAX ---------- */
+    function initHeroParallax() {
+      var visual = document.getElementById('hero-visual');
+      if (!visual || !motionOK) return;
+
+      var card = visual.querySelector('.mockup-card');
+      var floats = visual.querySelectorAll('.hero-float');
+
+      // Entrance animation
+      gsap.from(card, {
+        opacity: 0, y: 40, rotateY: -15,
+        duration: 1, delay: 2.2, ease: 'power3.out'
+      });
+      gsap.from(floats, {
+        opacity: 0, scale: 0.5,
+        duration: 0.6, stagger: 0.15, delay: 2.6, ease: 'back.out(1.5)'
+      });
+
+      // Mouse parallax
+      document.addEventListener('mousemove', function(e) {
+        var rect = visual.getBoundingClientRect();
+        var inView = rect.top < window.innerHeight && rect.bottom > 0;
+        if (!inView) return;
+
+        var x = (e.clientX / window.innerWidth - 0.5) * 2;
+        var y = (e.clientY / window.innerHeight - 0.5) * 2;
+
+        gsap.to(card, {
+          rotateY: x * 12,
+          rotateX: -y * 8,
+          duration: 1,
+          ease: 'power2.out',
+          overwrite: 'auto'
+        });
+
+        floats.forEach(function(el, i) {
+          var depths = [22, -18, 28];
+          gsap.to(el, {
+            x: x * depths[i],
+            y: y * depths[i] * 0.6,
+            duration: 1.2 + i * 0.2,
+            ease: 'power2.out',
+            overwrite: 'auto'
           });
+        });
+      });
+
+      // Reset on mouse leave
+      visual.addEventListener('mouseleave', function() {
+        gsap.to(card, { rotateY: 0, rotateX: 0, duration: 0.8, ease: 'power2.out' });
+        floats.forEach(function(el) {
+          gsap.to(el, { x: 0, y: 0, duration: 0.8, ease: 'power2.out' });
+        });
+      });
+    }
+
+    /* ---------- NAVBAR SCROLL ---------- */
+    function initNavbar() {
+      var navbar = document.getElementById('navbar');
+      var lastScroll = 0;
+
+      window.addEventListener('scroll', function() {
+        var current = window.scrollY;
+        if (current > 80) {
+          navbar.classList.add('nav-scrolled');
+        } else {
+          navbar.classList.remove('nav-scrolled');
+        }
+        lastScroll = current;
+      }, { passive: true });
+    }
+
+    /* ---------- MOBILE MENU ---------- */
+    function initMobileMenu() {
+      var toggle = document.getElementById('menu-toggle');
+      var menu = document.getElementById('mobile-menu');
+      if (!toggle || !menu) return;
+
+      toggle.addEventListener('click', function() {
+        var isOpen = menu.classList.contains('active');
+        if (isOpen) {
+          closeMenu();
+        } else {
+          openMenu();
         }
       });
-    }, { threshold: 0.3 });
-    counters.forEach(c => counterObserver.observe(c));
+
+      menu.querySelectorAll('a').forEach(function(link) {
+        link.addEventListener('click', closeMenu);
+      });
+
+      function openMenu() {
+        menu.classList.add('active');
+        toggle.classList.add('menu-open');
+        toggle.setAttribute('aria-expanded', 'true');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeMenu() {
+        menu.classList.remove('active');
+        toggle.classList.remove('menu-open');
+        toggle.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+      }
+    }
+
+    /* ---------- SMOOTH SCROLL ---------- */
+    function initSmoothScroll() {
+      document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+        anchor.addEventListener('click', function(e) {
+          var href = this.getAttribute('href');
+          if (href === '#') return;
+          var target = document.querySelector(href);
+          if (target) {
+            e.preventDefault();
+            var offset = 80;
+            var top = target.getBoundingClientRect().top + window.scrollY - offset;
+            window.scrollTo({ top: top, behavior: 'smooth' });
+          }
+        });
+      });
+    }
+
+    /* ---------- SCROLL ANIMATIONS ---------- */
+    function initScrollAnimations() {
+      if (!motionOK) return;
+
+      // Problem section
+      gsap.from('.pain-text', {
+        scrollTrigger: { trigger: '#problema', start: 'top 75%' },
+        x: -40, opacity: 0, duration: 0.8, ease: 'power3.out'
+      });
+
+      gsap.from('.pain-cards', {
+        scrollTrigger: { trigger: '#problema', start: 'top 70%' },
+        x: 40, opacity: 0, duration: 0.8, ease: 'power3.out', delay: 0.2
+      });
+
+      gsap.from('.pain-badge', {
+        scrollTrigger: { trigger: '.pain-cards', start: 'top 80%' },
+        y: 15, opacity: 0, duration: 0.4,
+        stagger: 0.08, ease: 'power2.out'
+      });
+
+      // Solution features
+      gsap.from('.feature-card', {
+        scrollTrigger: { trigger: '.features-grid', start: 'top 80%' },
+        y: 50, opacity: 0, duration: 0.7,
+        stagger: 0.15, ease: 'power3.out'
+      });
+
+      // About
+      gsap.from('#nosotros', {
+        scrollTrigger: { trigger: '#nosotros', start: 'top 85%' },
+        y: 30, opacity: 0, duration: 0.7, ease: 'power3.out'
+      });
+
+      // CTA
+      gsap.from('.cta-content', {
+        scrollTrigger: { trigger: '#cta', start: 'top 75%' },
+        x: -30, opacity: 0, duration: 0.8, ease: 'power3.out'
+      });
+
+      gsap.from('.cta-graphic', {
+        scrollTrigger: { trigger: '#cta', start: 'top 70%' },
+        x: 30, opacity: 0, duration: 0.8, ease: 'power3.out', delay: 0.15
+      });
+
+      // CTA pulse animation
+      gsap.to('.cta-pulse-ring', {
+        scale: 2.5, opacity: 0, duration: 2,
+        repeat: -1, ease: 'power1.out',
+        transformOrigin: 'center center'
+      });
+
+      // Social proof
+      gsap.from('.testimonial-card', {
+        scrollTrigger: { trigger: '#casos', start: 'top 80%' },
+        y: 30, opacity: 0, duration: 0.7, ease: 'power3.out'
+      });
+
+      gsap.from('.client-logo', {
+        scrollTrigger: { trigger: '.logo-strip', start: 'top 90%' },
+        y: 20, opacity: 0, duration: 0.4,
+        stagger: 0.08, ease: 'power2.out'
+      });
+    }
+
+    /* ---------- TESTIMONIAL CAROUSEL ---------- */
+    function initCarousel() {
+      var slides = document.querySelectorAll('.testimonial-slide');
+      var prevBtn = document.getElementById('prev-testimonial');
+      var nextBtn = document.getElementById('next-testimonial');
+      if (!slides.length || !prevBtn || !nextBtn) return;
+
+      var current = 0;
+      var total = slides.length;
+
+      function showSlide(index) {
+        slides.forEach(function(s, i) {
+          if (i === index) {
+            s.classList.add('active');
+            if (motionOK) {
+              gsap.fromTo(s, { opacity: 0, y: 15 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' });
+            }
+          } else {
+            s.classList.remove('active');
+          }
+        });
+      }
+
+      prevBtn.addEventListener('click', function() {
+        current = (current - 1 + total) % total;
+        showSlide(current);
+      });
+
+      nextBtn.addEventListener('click', function() {
+        current = (current + 1) % total;
+        showSlide(current);
+      });
+    }
+
+    /* ---------- INIT ---------- */
+    document.addEventListener('DOMContentLoaded', function() {
+      initIntro();
+      initNavbar();
+      initMobileMenu();
+      initSmoothScroll();
+      initScrollAnimations();
+      initCarousel();
+    });
+  })();
   </script>
 </body>
 </html>
